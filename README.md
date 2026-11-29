@@ -14,6 +14,7 @@ A small collection of reusable skills for AI coding assistants.
 - `nt-web-theme.skill` — applies an NT-inspired theme to web pages
 - `nt-slide.skill` — creates NT-branded presentation decks with oversized text and ImageGen visuals ([usage](docs/nt-slide.md))
 - `mascot-3d.skill` — adds the animated 3D NT mascot to a website or chat widget, rebranded with any logo and colours ([usage](docs/mascot-3d.md))
+- `word-compatible-docx.skill` — normalizes DOCX files and verifies they open in Microsoft Word
 
 See [`docs/`](docs/) for detailed usage notes.
 
