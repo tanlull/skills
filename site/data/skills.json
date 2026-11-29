@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "academic-paper-writer",
+      "file": "academic-paper-writer.skill",
+      "layout": "folder",
+      "doc": "docs/academic-paper-writer.md",
+      "tagline": "ช่วยเขียนและปรับบทความวิจัยสำหรับตีพิมพ์ต่างประเทศ ให้อ่านเหมือนนักวิจัยเขียนเอง ตัดคำแบบ AI อย่าง delve, leverage และอ้างอิงแบบ APA 7",
+      "goodFor": "วิทยานิพนธ์ · IS · บทความส่งวารสาร · literature review",
+      "examples": [
+        "เขียน abstract ไม่เกิน 250 คำ จากผลวิจัยนี้ สำหรับส่งวารสารด้าน education",
+        "ช่วยตั้งชื่อเปเปอร์ให้น่าอ่าน 5 แบบ จากหัวข้อ: การใช้ chatbot สอนคณิตศาสตร์ ม.ปลาย",
+        "ปรับบท Literature review นี้ให้ไม่ฟังเหมือน AI และจัดอ้างอิงเป็น APA 7"
+      ],
+      "deps": null,
+      "needsCode": false,
+      "compat": {
+        "claudeai": [
+          "y"
+        ],
+        "claudecode": [
+          "y"
+        ],
+        "codex": [
+          "y"
+        ],
+        "chatgpt": [
+          "y"
+        ]
+      },
+      "ba": {
+        "note": "2 คู่แรกยกมาจาก SKILL.md · 2 คู่หลังเขียนตามตารางคำต้องห้ามใน SKILL.md",
+        "pairs": [
+          {
+            "label": "เขียนให้เจาะจง ไม่ลอย ๆ",
+            "b": "Previous studies have shown that technology enhances learning outcomes.",
+            "a": "Hattie's (2023) meta-analysis of 1,200 studies found that interactive simulations improved test scores by 0.41 SD compared to traditional lectures."
+          },
+          {
+            "label": "ชื่อเปเปอร์ที่บอกผลลัพธ์",
+            "b": "The Effects of Collaborative Learning on Student Achievement",
+            "a": "Peer Tutoring Outperforms Group Projects: A Randomized Trial in Thai Secondary Mathematics Classrooms"
+          },
+          {
+            "label": "ตัดคำที่ทำให้ดูเป็น AI",
+            "b": "This study delves into the multifaceted landscape of online learning and utilizes a holistic approach.",
+            "a": "This study examines online learning from several angles and uses an integrated approach."
+          },
+          {
+            "label": "ภาษาไทยเชิงวิชาการ",
+            "b": "ผลการวิจัยส่งผลกระทบในเชิงบวกอย่างมหาศาล และเป็นสิ่งที่มีความสำคัญอย่างยิ่งยวด",
+            "a": "ผลการวิจัยส่งผลดี และสำคัญต่อการออกแบบหลักสูตร"
+          }
+        ]
+      }
+    },
+    {
+      "id": "humanizer",
+      "file": "humanizer-main.zip",
+      "layout": "renamed",
+      "top": "humanizer-main",
+      "doc": "docs/humanizer.md",
+      "tagline": "ลบร่องรอยการเขียนแบบ AI ออกจากข้อความ เช่น คำโอ้อวด การใช้ em dash เยอะ การเขียนเป็นชุดละ 3 ข้อ อ้างอิงจากแนวทาง \"Signs of AI writing\" ของ Wikipedia (v2.8.0)",
+      "goodFor": "ขัดเกลารายงาน · essay · โพสต์ · อีเมล ภาษาอังกฤษ",
+      "examples": [
+        "Humanize this paragraph and list the AI patterns you removed: ...",
+        "ตรวจย่อหน้านี้ว่ามีลักษณะการเขียนแบบ AI ตรงไหน แล้วเขียนใหม่ให้เป็นธรรมชาติ",
+        "Rewrite my cover letter so it sounds like a real person wrote it"
+      ],
+      "deps": null,
+      "needsCode": false,
+      "compat": {
+        "claudeai": [
+          "y"
+        ],
+        "claudecode": [
+          "y"
+        ],
+        "codex": [
+          "y"
+        ],
+        "chatgpt": [
+          "y"
+        ]
+      },
+      "ba": {
+        "note": "ตัวอย่างจาก SKILL.md ของ humanizer (MIT)",
+        "pairs": [
+          {
+            "label": "อวดความสำคัญเกินจริง",
+            "b": "The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain.",
+            "a": "The Statistical Institute of Catalonia was established in 1989 to collect and publish regional statistics independently from Spain's national statistics office."
+          },
+          {
+            "label": "วลี -ing ที่เติมให้ดูลึก",
+            "b": "The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes, reflecting the community's deep connection to the land.",
+            "a": "The temple uses blue, green, and gold colors. The architect said these were chosen to reference local bluebonnets and the Gulf coast."
+          },
+          {
+            "label": "ใช้ em dash (—) เยอะ",
+            "b": "The new policy — announced without warning — affects thousands of workers.",
+            "a": "The new policy, announced without warning, affects thousands of workers."
+          },
+          {
+            "label": "รายการหัวข้อตัวหนา",
+            "b": "- **Performance:** Performance has been enhanced through optimized algorithms.\n- **Security:** Security has been strengthened with end-to-end encryption.",
+            "a": "The update speeds up load times through optimized algorithms and adds end-to-end encryption."
+          }
+        ]
+      }
+    },
+    {
+      "id": "thai-docx",
+      "file": "thai-docx.skill",
+      "layout": "folder",
+      "doc": "docs/thai-docx.md",
+      "tagline": "สร้างไฟล์ Word ภาษาไทยที่ข้อความเต็มบรรทัด ไม่ตัดบรรทัดก่อนเวลา โดยแทรกอักขระ zero-width space ระหว่างคำไทย ใช้ฟอนต์ TH Sarabun New เป็นค่าเริ่มต้น",
+      "goodFor": "รายงาน · บันทึกข้อความ · เอกสารวิชาการภาษาไทย",
+      "examples": [
+        "ทำรายงานภาษาไทยเรื่อง ผลกระทบของ AI ต่อการศึกษา เป็นไฟล์ Word ฟอนต์ TH Sarabun New 16pt",
+        "แปลงไฟล์ notes.txt นี้เป็น docx ภาษาไทยที่ข้อความไม่ตัดบรรทัดผิด",
+        "ข้อความไทยในไฟล์ Word ไม่เต็มบรรทัด ช่วยสร้างใหม่ให้หน่อย"
+      ],
+      "deps": "python3 -m pip install pythainlp python-docx",
+      "cli": "python3 scripts/thai_docx.py input.txt -o output.docx --font \"TH Sarabun New\" --size 14",
+      "needsCode": true,
+      "compat": {
+        "claudeai": [
+          "l",
+          "เปิด code execution"
+        ],
+        "claudecode": [
+          "y"
+        ],
+        "codex": [
+          "y"
+        ],
+        "chatgpt": [
+          "l",
+          "ต้องรันโค้ดได้"
+        ]
+      },
+      "ba": {
+        "custom": "docx",
+        "note": "ผลจริงจาก scripts/thai_docx.py · กล่องด้านล่างจำลองการตัดบรรทัดแบบ Word"
+      }
+    },
+    {
+      "id": "thai-slide-fonts",
+      "file": "thai-slide-fonts.skill",
+      "layout": "flat",
+      "doc": "docs/thai-slide-fonts.md",
+      "tagline": "ทำให้ตัวหนังสือในสไลด์ PowerPoint อ่านง่าย แก้ฟอนต์ไทยเพี้ยน (ตั้งค่า a:cs ที่ python-pptx ไม่ตั้งให้) และขยายฟอนต์ให้ใหญ่พอสำหรับโปรเจกเตอร์ แก้เฉพาะฟอนต์ ไม่ยุ่งกับสีหรือ layout",
+      "goodFor": "สไลด์นำเสนองาน · สไลด์สัมมนา · แก้ไฟล์ .pptx ที่มีอยู่",
+      "examples": [
+        "ขยายฟอนต์ในไฟล์ lecture.pptx ให้อ่านง่ายบนโปรเจกเตอร์ ขั้นต่ำ 24pt",
+        "ฟอนต์ไทยในสไลด์นี้เพี้ยน ช่วยแก้ให้เป็น TH Sarabun New",
+        "สร้างสไลด์ 5 หน้าเรื่อง Thai culture ที่ตัวหนังสือใหญ่อ่านง่าย"
+      ],
+      "deps": "python3 -m pip install python-pptx",
+      "cli": "python3 scripts/thai_fonts.py in.pptx out.pptx 1.3 22",
+      "needsCode": true,
+      "compat": {
+        "claudeai": [
+          "l",
+          "เปิด code execution"
+        ],
+        "claudecode": [
+          "y"
+        ],
+        "codex": [
+          "y"
+        ],
+        "chatgpt": [
+          "l",
+          "ต้องรันโค้ดได้"
+        ]
+      },
+      "ba": {
+        "custom": "slides",
+        "note": "ผลจริงจาก apply_fonts(scale=1.5, min_size=24) กับสไลด์ตัวอย่าง"
+      }
+    },
+    {
+      "id": "thai-editorial-motion",
+      "file": null,
+      "layout": null,
+      "doc": null,
+      "tagline": "สร้างวิดีโอ motion graphic ภาษาไทยจากหัวข้อเดียว แนวตั้ง 1080×1920, 30 fps ยาวราว 60 วินาที สร้างด้วย Remotion + React/TypeScript",
+      "goodFor": "คลิปอธิบายความรู้ · Reels · Shorts",
+      "examples": [
+        "ทำวิดีโอ motion graphic แนวตั้ง 60 วินาที อธิบายเรื่อง ดอกเบี้ยทบต้น",
+        "ทำคลิปสรุปข่าว AI สัปดาห์นี้ 6 ฉาก พร้อมเสียงบรรยายไทย"
+      ],
+      "deps": "Node.js 18+ และ Remotion (agent จะติดตั้งให้ในโปรเจกต์)",
+      "needsCode": true,
+      "missing": true,
+      "steps": [
+        "<b>Research</b>: ตั้งคำถามหลักที่วิดีโอต้องตอบ ใช้แหล่งข้อมูลหลัก 3–5 แหล่ง ห้ามแต่งตัวเลข",
+        "<b>Script</b>: 6–10 ฉาก เรียงเป็น Hook → คำถาม → ตัวอย่าง → สรุป → CTA",
+        "<b>Visuals</b>: ใช้ภาพของผู้ใช้ก่อน แล้วภาพทางการ, stock, ภาพ AI และ SVG ทำเอง บันทึกแหล่งที่มาทุกภาพ",
+        "<b>ฟอนต์ไทย</b>: Noto Serif Thai คู่กับ IBM Plex Sans Thai ตัดบรรทัดตามวลี ห้ามแยกสระหรือวรรณยุกต์ออกจากพยัญชนะ",
+        "<b>Motion</b>: การเคลื่อนไหวต้องพาสายตาไปยังสิ่งที่กำลังอธิบาย จังหวะสม่ำเสมอ ไม่ใส่เอฟเฟกต์เกิน",
+        "<b>Audio</b>: ใช้เสียงบรรยาย TTS ภาษาไทยถ้ามี และจับเวลาฉากตามเสียงจริง เพลงเบากว่าเสียงพูด",
+        "<b>Render</b>: ขับทุกแอนิเมชันด้วยหมายเลขเฟรม ไม่ใช้ CSS animation และไม่ใช้ค่าสุ่ม",
+        "<b>QA</b>: ดูวิดีโอที่ render จริง ตรวจที่ขนาดจอมือถือ และตรวจไฟล์ด้วย ffprobe"
+      ],
+      "compat": {
+        "claudeai": [
+          "l",
+          "แชตทั่วไปทำได้จำกัด"
+        ],
+        "claudecode": [
+          "y"
+        ],
+        "codex": [
+          "y",
+          "ดีที่สุด"
+        ],
+        "chatgpt": [
+          "l",
+          "แชตทั่วไปทำได้จำกัด"
+        ]
+      },
+      "ba": {
+        "custom": "motion",
+        "note": "ตัวอย่างโครงเรื่องตามขั้นตอนของ skill (ยังไม่ได้ render วิดีโอจริง)"
+      }
+    }
+  ]
+}

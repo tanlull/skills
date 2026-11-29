@@ -1,0 +1,62 @@
+{
+  "platforms": [
+    {
+      "id": "claudeai",
+      "name": "Claude.ai (เว็บ/แอป)"
+    },
+    {
+      "id": "claudecode",
+      "name": "Claude Code",
+      "dir": "~/.claude/skills",
+      "agent": "Claude Code"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "dir": "~/.codex/skills",
+      "agent": "Codex"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT"
+    }
+  ],
+  "howto": {
+    "claudeai": {
+      "steps": [
+        "ดาวน์โหลดไฟล์ <code>.skill</code> หรือ <code>.zip</code> ของ skill จากปุ่มในการ์ด",
+        "ใน Claude ไปที่ <b>Settings → Capabilities</b> แล้วเปิด <b>Code execution and file creation</b> (จำเป็นสำหรับ thai-docx และ thai-slide-fonts)",
+        "ในส่วน <b>Skills</b> กด <b>Upload skill</b> แล้วเลือกไฟล์ ถ้าระบบไม่รับไฟล์ <code>.skill</code> ให้เปลี่ยนนามสกุลเป็น <code>.zip</code>",
+        "เปิดแชตใหม่แล้วสั่งงานตามตัวอย่าง Claude จะเรียกใช้ skill เอง"
+      ],
+      "aside": "<h4>ไม่อยากติดตั้ง?</h4>แนบไฟล์ <code>SKILL.md</code> (ปุ่ม \"ดู SKILL.md\" ในการ์ด) ลงในแชต แล้วพิมพ์ว่า <i>\"อ่านไฟล์นี้แล้วทำงานตาม skill นี้: ...\"</i> ใช้ได้กับทุกแอปแชต"
+    },
+    "claudecode": {
+      "steps": [
+        "เปิด Terminal (macOS/Linux) แล้ววางคำสั่งติดตั้งจากการ์ด skill จะถูกวางไว้ที่ <code>~/.claude/skills/&lt;ชื่อ&gt;/SKILL.md</code>",
+        "หรือคัดลอก <b>Prompt ให้ agent</b> ไปวางใน Claude Code แล้วให้มันติดตั้งให้ (ใช้ได้ทั้ง Windows)",
+        "ถ้าอยากให้ skill ใช้เฉพาะโปรเจกต์เดียว ให้วางไว้ที่ <code>.claude/skills/</code> ในโฟลเดอร์โปรเจกต์แทน",
+        "เริ่ม session ใหม่ แล้วถามว่า <i>\"มี skill อะไรบ้าง\"</i> เพื่อตรวจว่าเห็น skill แล้ว"
+      ],
+      "aside": "<h4>skill ที่ใช้ Python</h4>thai-docx และ thai-slide-fonts ต้องติดตั้ง package ก่อน คำสั่ง <code>pip</code> อยู่ในการ์ดของแต่ละตัว"
+    },
+    "codex": {
+      "steps": [
+        "เปิด Terminal แล้ววางคำสั่งติดตั้งจากการ์ด skill จะถูกวางไว้ที่ <code>~/.codex/skills/&lt;ชื่อ&gt;/SKILL.md</code>",
+        "หรือคัดลอก <b>Prompt ให้ agent</b> ไปวางใน Codex ให้มันติดตั้งให้",
+        "รีสตาร์ต Codex ถ้ายังไม่เห็น skill ใหม่",
+        "สั่งงานตามตัวอย่างในการ์ด"
+      ],
+      "aside": "<h4>ใช้ได้ทั้ง CLI และ IDE</h4>Codex CLI และ Codex extension ใน IDE อ่าน skill จากโฟลเดอร์เดียวกัน"
+    },
+    "chatgpt": {
+      "steps": [
+        "ChatGPT รองรับ skill รูปแบบ SKILL.md เดียวกัน skill แบบเดี่ยวใช้ได้ใน ChatGPT desktop app และ Codex ส่วน ChatGPT เว็บ/มือถือ ใช้ skill ที่มากับ plugin",
+        "ดูขั้นตอนเพิ่ม skill ล่าสุดที่ <a href=\"https://learn.chatgpt.com/docs/build-skills\" target=\"_blank\" rel=\"noopener\">learn.chatgpt.com/docs/build-skills</a>",
+        "วิธีที่ใช้ได้ทุกที่: แนบไฟล์ <code>SKILL.md</code> ในแชต แล้วพิมพ์ <i>\"อ่านไฟล์นี้แล้วทำงานตาม skill นี้: ...\"</i>",
+        "skill ที่ต้องรัน Python ต้องใช้โหมดที่รันโค้ดได้"
+      ],
+      "aside": "<h4>Prompt codes</h4>โค้ดอย่าง <code>/petsticker</code> หรือ <code>/fixlight</code> ต้องใช้ ChatGPT เพราะต้องสร้างหรือแต่งภาพ ดูตารางด้านล่าง"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "n": 1,
+      "title": "เรียนเร็วขึ้น 10 เท่า",
+      "page": "ลี่ลองให้ – Your Tech Mate",
+      "how": "พิมพ์โค้ดตามด้วยหัวข้อที่อยากเรียน"
+    },
+    {
+      "n": 2,
+      "title": "แปลงภาพถ่าย",
+      "page": "Qi AI & Tech",
+      "how": "อัปโหลดรูป 1 รูป แล้วพิมพ์ทีละโค้ด"
+    },
+    {
+      "n": 3,
+      "title": "รูปสัตว์เลี้ยง",
+      "page": "Qi AI & Tech",
+      "how": "อัปโหลดรูปหมาหรือแมว แล้วพิมพ์ทีละโค้ด"
+    },
+    {
+      "n": 4,
+      "title": "แก้รูปแบบมือโปร",
+      "page": "AI ภาพนี้ให้หน่อย",
+      "how": "อัปโหลดรูปที่ต้องการแก้ แล้วพิมพ์โค้ด"
+    },
+    {
+      "n": 5,
+      "title": "ลุคผู้ชาย",
+      "page": "Qi AI & Tech",
+      "how": "อัปโหลดรูปตัวเอง แล้วพิมพ์โค้ด"
+    },
+    {
+      "n": 6,
+      "title": "ภาพโฆษณาสินค้า",
+      "page": "Didgitize",
+      "how": "อัปโหลดรูปสินค้า แล้วพิมพ์โค้ด"
+    },
+    {
+      "n": 7,
+      "title": "สรุปหนังสือเป็นภาพ",
+      "page": "1% Mindshift CEO",
+      "how": "แนบไฟล์หนังสือใน ChatGPT แล้วพิมพ์โค้ด"
+    },
+    {
+      "n": 8,
+      "title": "อธิบายทุกอย่างในภาพเดียว",
+      "page": "Dewko – กรรมกร AI",
+      "how": "แชตปกติ (ไม่ใช่ temporary chat) พิมพ์: โค้ด + หัวข้อ + \"สร้างเป็นภาพ 1 ภาพ\""
+    }
+  ],
+  "codes": [
+    {
+      "clip": 1,
+      "code": "/interactivevisualizelearning",
+      "what": "เรียนผ่านภาพ interactive เช่น จำลองวงโคจรดาวเคราะห์",
+      "w": "both",
+      "alt": "สร้างหน้าเว็บ interactive สอนเรื่องวงโคจรดาวเคราะห์ ให้ปรับค่ามวลและระยะได้"
+    },
+    {
+      "clip": 1,
+      "code": "/inchatflashcards",
+      "what": "Flashcards ในแชตไว้ทบทวนและท่องจำ",
+      "w": "both",
+      "alt": "ทำ flashcards 15 ใบ เรื่องระบบย่อยอาหาร ให้ทวนทีละใบในแชต"
+    },
+    {
+      "clip": 1,
+      "code": "/blueprint",
+      "what": "Infographic หน้าเดียวมีภาพและขั้นตอน เช่น สูตรกัวคาโมเล่ หรือการประกอบคอม",
+      "w": "both",
+      "alt": "ทำ infographic หน้าเดียว ขั้นตอนประกอบคอมพิวเตอร์ พร้อมภาพประกอบแต่ละขั้น"
+    },
+    {
+      "clip": 1,
+      "code": "/generatehandwrittenimage",
+      "what": "โน้ตที่ดูเหมือนเขียนด้วยมือบนกระดาษ",
+      "w": "gpt"
+    },
+    {
+      "clip": 2,
+      "code": "/bts",
+      "what": "ภาพสไตล์เบื้องหลังการถ่ายทำ",
+      "w": "gpt"
+    },
+    {
+      "clip": 2,
+      "code": "/adcreative",
+      "what": "ภาพโฆษณาแบบมืออาชีพ",
+      "w": "gpt"
+    },
+    {
+      "clip": 2,
+      "code": "/explodeview",
+      "what": "ภาพแยกชิ้นส่วนของวัตถุ",
+      "w": "gpt"
+    },
+    {
+      "clip": 2,
+      "code": "/impossibleangle",
+      "what": "มุมกล้องที่กล้องจริงถ่ายไม่ได้",
+      "w": "gpt"
+    },
+    {
+      "clip": 2,
+      "code": "/surreal",
+      "what": "ภาพศิลปะสไตล์เหนือจริง",
+      "w": "gpt"
+    },
+    {
+      "clip": 3,
+      "code": "/petsticker",
+      "what": "เปลี่ยนสัตว์เลี้ยงเป็นสติกเกอร์",
+      "w": "gpt"
+    },
+    {
+      "clip": 3,
+      "code": "/petpassport",
+      "what": "หน้าพาสปอร์ตพร้อมรูปสัตว์เลี้ยง",
+      "w": "gpt"
+    },
+    {
+      "clip": 3,
+      "code": "/petmagazine",
+      "what": "สัตว์เลี้ยงบนปกนิตยสารแฟชั่น",
+      "w": "gpt"
+    },
+    {
+      "clip": 3,
+      "code": "/pethuman",
+      "what": "สัตว์เลี้ยงในร่างมนุษย์",
+      "w": "gpt"
+    },
+    {
+      "clip": 3,
+      "code": "/royalpet",
+      "what": "ภาพสัตว์เลี้ยงในชุดราชวงศ์",
+      "w": "gpt"
+    },
+    {
+      "clip": 4,
+      "code": "/fixlight",
+      "what": "แสงดูเป็นธรรมชาติ",
+      "w": "gpt"
+    },
+    {
+      "clip": 4,
+      "code": "/deblur",
+      "what": "ทำภาพเบลอให้คมชัด",
+      "w": "gpt"
+    },
+    {
+      "clip": 4,
+      "code": "/skyfix",
+      "what": "แก้ท้องฟ้าที่ดูหม่น",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/newhaircut",
+      "what": "ทรงผมใหม่",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/suitup",
+      "what": "ใส่สูท",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/streetfit",
+      "what": "ลุคสตรีท",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/dreamcar",
+      "what": "ถ่ายคู่รถในฝัน",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/tattoopreview",
+      "what": "ลองดูรอยสัก",
+      "w": "gpt"
+    },
+    {
+      "clip": 5,
+      "code": "/fitnessposter",
+      "what": "โปสเตอร์ฟิตเนส",
+      "w": "gpt"
+    },
+    {
+      "clip": 6,
+      "code": "/3Dposter",
+      "what": "โปสเตอร์ 3 มิติ",
+      "w": "gpt"
+    },
+    {
+      "clip": 6,
+      "code": "/fashioncampaign",
+      "what": "ภาพแคมเปญแฟชั่น",
+      "w": "gpt"
+    },
+    {
+      "clip": 6,
+      "code": "/lightpremium",
+      "what": "แสงหรูหรา",
+      "w": "gpt"
+    },
+    {
+      "clip": 6,
+      "code": "/levitation",
+      "what": "สินค้าลอยกลางอากาศ",
+      "w": "gpt"
+    },
+    {
+      "clip": 7,
+      "code": "/mindmap",
+      "what": "Mind map ของหนังสือทั้งเล่ม (ชื่อโค้ดเดาจากผลลัพธ์)",
+      "w": "both",
+      "alt": "อ่านหนังสือที่แนบมา แล้วทำ mind map สรุปทั้งเล่ม"
+    },
+    {
+      "clip": 7,
+      "code": "/visualcomics",
+      "what": "เล่าเนื้อหาเป็นช่องการ์ตูน (ชื่อโค้ดเดาจากผลลัพธ์)",
+      "w": "gpt"
+    },
+    {
+      "clip": 7,
+      "code": "/sketchnote",
+      "what": "สรุปแบบวาดมือ",
+      "w": "gpt"
+    },
+    {
+      "clip": 7,
+      "code": "/flashcard",
+      "what": "Flashcards ไว้ทบทวน",
+      "w": "both",
+      "alt": "ทำ flashcards ทบทวนประเด็นสำคัญจากหนังสือที่แนบมา"
+    },
+    {
+      "clip": 8,
+      "code": "/timelineview",
+      "what": "ไทม์ไลน์ เช่น ประวัติ iPhone",
+      "w": "both",
+      "alt": "ทำ timeline ประวัติ iPhone ตั้งแต่รุ่นแรก เป็นภาพหน้าเดียว"
+    },
+    {
+      "clip": 8,
+      "code": "/anime-explainer",
+      "what": "อธิบายสไตล์อนิเมะ เช่น ดอกเบี้ยทบต้น",
+      "w": "gpt"
+    },
+    {
+      "clip": 8,
+      "code": "/explodedview",
+      "what": "ภาพแยกชิ้นส่วน เช่น เครื่องชงเอสเปรสโซ (ChatGPT ได้ภาพเหมือนจริง, Claude ได้ diagram เรียบง่าย)",
+      "w": "both",
+      "alt": "วาด diagram แยกชิ้นส่วนเครื่องชงเอสเปรสโซ พร้อมชื่อแต่ละชิ้น"
+    },
+    {
+      "clip": 8,
+      "code": "/mindmap",
+      "what": "Mind map เช่น งานของฝ่ายการตลาด",
+      "w": "both",
+      "alt": "ทำ mind map งานของฝ่ายการตลาด"
+    },
+    {
+      "clip": 8,
+      "code": "/visualcheatsheet",
+      "what": "Cheat sheet แบบภาพ เช่น สูตร Excel ที่ใช้บ่อย",
+      "w": "both",
+      "alt": "ทำ cheat sheet สูตร Excel ที่ใช้บ่อย เป็นหน้าเดียวพร้อมตัวอย่าง"
+    }
+  ]
+}

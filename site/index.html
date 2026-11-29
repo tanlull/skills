@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI Skills Handbook</title>
+<meta name="description" content="คู่มือติดตั้งและใช้ AI skills และ prompt codes สำหรับนักศึกษา ใน Claude, Claude Code, Codex และ ChatGPT">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151e1b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sarabun:wght@400;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<header class="rail">
+  <div class="wrap rail-row">
+    <a class="brand" href="./#top"><span class="mark" aria-hidden="true"></span>AI Skills Handbook</a>
+    <search class="search">
+      <label for="q" class="visually-hidden">ค้นหา skill, คำสั่ง หรือ prompt code</label>
+      <input id="q" type="search" placeholder="ค้นหา เช่น docx, /mindmap, สไลด์" autocomplete="off" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+    </search>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="./#start" data-view-link="handbook">เริ่มต้น</a>
+      <a href="./#skills" data-view-link="handbook">Skills</a>
+      <a href="./#codes" data-view-link="handbook">Prompt codes</a>
+      <a href="./#editor" data-view-link="editor">แก้ไขข้อมูล</a>
+    </nav>
+    <button type="button" id="install" class="btn ghost" hidden>ติดตั้งแอป</button>
+  </div>
+  <p class="wrap result-line" id="resultLine" role="status"></p>
+</header>
+
+<div id="main">
+<!-- ========== Handbook view ========== -->
+<main id="handbook" class="view" tabindex="-1" aria-labelledby="hb-title">
+  <div class="wrap draft-banner" id="draftBanner" hidden>
+    <p>คุณกำลังดูข้อมูลฉบับที่แก้ไขในเบราว์เซอร์นี้ ผู้อื่นยังไม่เห็นจนกว่าจะส่งออก JSON และอัปเดตใน repo</p>
+    <a class="btn ghost" href="./#editor">ไปหน้าแก้ไข</a>
+  </div>
+
+  <div class="wrap hero" id="top">
+    <p class="eyebrow">คู่มือสำหรับนักศึกษา · github.com/tanlull/skills</p>
+    <h1 id="hb-title">ติดตั้งและใช้ Skills ให้ AI ทำงานเก่งขึ้น</h1>
+    <p class="lede">Skill คือโฟลเดอร์ที่มีไฟล์ <code>SKILL.md</code> สอน AI ให้ทำงานเฉพาะเรื่อง เช่น ทำ Word ภาษาไทยไม่ตัดบรรทัดผิด หรือเขียนเปเปอร์ไม่ให้ฟังเหมือน AI ใช้ได้ทั้ง Claude และ ChatGPT/Codex หน้านี้มีวิธีติดตั้ง ตัวอย่างก่อนและหลังใช้ และ prompt ให้ agent ติดตั้งให้</p>
+    <dl class="stats">
+      <div><dt>skills</dt><dd id="nSkills">–</dd></div>
+      <div><dt>prompt codes</dt><dd id="nCodes">–</dd></div>
+      <div><dt>แอปที่รองรับ</dt><dd>4</dd></div>
+    </dl>
+  </div>
+
+  <section id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="start-title">เริ่มต้นใน 3 ขั้น</h2><p>เลือกแอปที่คุณใช้ด้านล่าง แล้วคำสั่งติดตั้งในทุกการ์ดจะเปลี่ยนตามแอปนั้น</p></div>
+      <ol class="steps">
+        <li><h3>เลือกแอปที่ใช้</h3><p>Claude.ai, Claude Code, Codex หรือ ChatGPT วิธีติดตั้งแต่ละแอปไม่เหมือนกัน</p></li>
+        <li><h3>ติดตั้ง skill</h3><p>อัปโหลดไฟล์ รันคำสั่ง หรือคัดลอก prompt ไปวางให้ agent ติดตั้งให้ (ง่ายสุด)</p></li>
+        <li><h3>สั่งงานเป็นภาษาปกติ</h3><p>ไม่ต้องเรียกชื่อ skill AI จะเลือกใช้เองเมื่อคำขอตรงกับ skill ดูตัวอย่างในแต่ละการ์ด</p></li>
+      </ol>
+      <fieldset class="picker">
+        <legend class="label">ฉันใช้</legend>
+        <div class="picker-row" id="picker"></div>
+      </fieldset>
+      <div class="howto" id="howto"></div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="skills-title">Skills</h2><p>แต่ละการ์ดมีตัวอย่างคำสั่ง ตัวอย่างก่อนและหลังใช้ คำสั่งติดตั้ง และ prompt สำหรับ agent</p></div>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="cardsEmpty" hidden>ไม่พบ skill ที่ตรงกับคำค้น</p>
+    </div>
+  </section>
+
+  <section id="compat" aria-labelledby="compat-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="compat-title">ใช้ได้ที่ไหน</h2><p>ทุก skill ใช้รูปแบบ SKILL.md มาตรฐานเดียวกัน แต่ skill ที่ต้องรันโค้ดใช้ได้เฉพาะแอปที่รัน Python ได้</p></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="compat-title"><table id="matrix"></table></div>
+      <p class="note legend"><span class="dot y">ใช้ได้</span><span class="dot l">มีเงื่อนไข</span><span class="dot n">ใช้ไม่ได้</span></p>
+    </div>
+  </section>
+
+  <section id="codes" aria-labelledby="codes-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="codes-title">Prompt codes จากคลิป Facebook</h2><p>โค้ดที่เพจต่าง ๆ แจก แยกว่าใช้ใน Claude ได้หรือไม่</p></div>
+      <div class="callout"><p><strong>อ่านก่อนใช้:</strong> โค้ดเหล่านี้ไม่ใช่ฟีเจอร์จริงของ ChatGPT เป็นแค่ชื่อเรียก prompt ยาว ๆ ที่เพจแจก พิมพ์แค่โค้ดอาจได้ผลไม่เหมือนในคลิป ใน Claude ให้พิมพ์บอกงานเป็นประโยคแทน และ AI สร้างภาพมักสะกดภาษาไทยผิด</p></div>
+      <div class="filters" role="group" aria-label="กรอง prompt codes">
+        <button type="button" class="chip" data-w="all" aria-pressed="true">ทั้งหมด</button>
+        <button type="button" class="chip" data-w="both" aria-pressed="false">ใช้ได้ทั้ง Claude และ ChatGPT</button>
+        <button type="button" class="chip" data-w="gpt" aria-pressed="false">ChatGPT เท่านั้น</button>
+        <label for="clip" class="visually-hidden">กรองตามคลิป</label>
+        <select id="clip"><option value="">ทุกคลิป</option></select>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="codes-title">
+        <table class="codes"><thead><tr><th scope="col">โค้ด</th><th scope="col">ทำอะไร</th><th scope="col">ใช้ได้ใน</th><th scope="col">มาจากคลิป</th><th scope="col"><span class="visually-hidden">คัดลอก</span></th></tr></thead><tbody id="codeRows"></tbody></table>
+      </div>
+      <p class="empty" id="codesEmpty" hidden>ไม่พบ prompt code ที่ตรงกับคำค้นหรือตัวกรอง</p>
+    </div>
+  </section>
+</main>
+
+<!-- ========== Editor view ========== -->
+<main id="editor" class="view" tabindex="-1" aria-labelledby="ed-title" hidden>
+  <div class="wrap hero compact">
+    <p class="eyebrow">สำหรับผู้สอน</p>
+    <h1 id="ed-title">แก้ไข skills และ prompt codes</h1>
+    <p class="lede">การแก้ไขเก็บไว้ในเบราว์เซอร์นี้เท่านั้น เมื่อเสร็จแล้วให้กด <b>ส่งออก JSON</b> แล้วนำไฟล์ไปแทน <code>site/data/skills.json</code> หรือ <code>site/data/codes.json</code> ใน repo เว็บจะอัปเดตหลัง push</p>
+    <div class="toolbar" role="toolbar" aria-label="เครื่องมือแก้ไข">
+      <button type="button" class="btn" id="addSkill">เพิ่ม skill</button>
+      <button type="button" class="btn" id="addCode">เพิ่ม prompt code</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="btn ghost" data-export="skills">ส่งออก skills.json</button>
+      <button type="button" class="btn ghost" data-export="codes">ส่งออก codes.json</button>
+      <label class="btn ghost file-btn">นำเข้า JSON<input type="file" id="importFile" accept="application/json,.json"></label>
+      <button type="button" class="btn danger-ghost" id="resetDrafts">ล้างการแก้ไขทั้งหมด</button>
+    </div>
+    <p class="note" id="editorStatus" role="status"></p>
+  </div>
+
+  <section aria-labelledby="ed-skills">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ed-skills">Skills</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="ed-skills"><table class="list"><thead><tr><th scope="col">ชื่อ</th><th scope="col">ไฟล์</th><th scope="col">ต้องรันโค้ด</th><th scope="col">ก่อน / หลัง</th><th scope="col"><span class="visually-hidden">จัดการ</span></th></tr></thead><tbody id="edSkillRows"></tbody></table></div>
+    </div>
+  </section>
+  <section aria-labelledby="ed-codes">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ed-codes">Prompt codes</h2></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="ed-codes"><table class="list"><thead><tr><th scope="col">โค้ด</th><th scope="col">ทำอะไร</th><th scope="col">ใช้ได้ใน</th><th scope="col">คลิป</th><th scope="col"><span class="visually-hidden">จัดการ</span></th></tr></thead><tbody id="edCodeRows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="wrap foot">ไฟล์ skill ทั้งหมดอยู่ที่ <a href="https://github.com/tanlull/skills">github.com/tanlull/skills</a> · คู่มือ skills ใน ChatGPT: <a href="https://learn.chatgpt.com/docs/build-skills">learn.chatgpt.com/docs/build-skills</a> · humanizer ใช้สัญญาอนุญาต MIT · ใช้งานแบบออฟไลน์ได้หลังเปิดครั้งแรก</footer>
+
+<!-- ========== Dialogs ========== -->
+<dialog id="skillDialog" aria-labelledby="skillDialogTitle">
+  <form id="skillForm" class="dform">
+    <h1 id="skillDialogTitle" class="dtitle">แก้ไข skill</h1>
+    <div class="grid2">
+      <div class="field">
+        <label for="f-id">ชื่อ skill (id)</label>
+        <input id="f-id" name="id" required pattern="[a-z0-9]+(-[a-z0-9]+)*" data-error="f-id-err" placeholder="เช่น thai-docx" autocomplete="off" spellcheck="false">
+        <p class="hint">ตัวพิมพ์เล็ก ตัวเลข และขีดกลาง ต้องตรงกับชื่อโฟลเดอร์ของ skill</p>
+        <p class="err" id="f-id-err"><span aria-hidden="true">!</span> ใส่ชื่อเป็นตัวพิมพ์เล็กและขีดกลาง และต้องไม่ซ้ำกับ skill อื่น</p>
+      </div>
+      <div class="field">
+        <label for="f-file">ไฟล์ใน repo</label>
+        <input id="f-file" name="file" placeholder="เช่น thai-docx.skill" autocomplete="off" spellcheck="false">
+        <p class="hint">เว้นว่างถ้ายังไม่มีไฟล์ใน repo</p>
+      </div>
+      <div class="field">
+        <label for="f-layout">โครงสร้างไฟล์ zip</label>
+        <select id="f-layout" name="layout">
+          <option value="folder">มีโฟลเดอร์ชื่อเดียวกับ skill</option>
+          <option value="flat">ไม่มีโฟลเดอร์ครอบ</option>
+          <option value="renamed">มีโฟลเดอร์ชื่ออื่น</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-top">ชื่อโฟลเดอร์ใน zip</label>
+        <input id="f-top" name="top" placeholder="เช่น humanizer-main" autocomplete="off" spellcheck="false">
+        <p class="hint">ใช้เฉพาะแบบ "มีโฟลเดอร์ชื่ออื่น"</p>
+      </div>
+      <div class="field">
+        <label for="f-doc">ไฟล์ SKILL.md สำหรับอ่าน</label>
+        <input id="f-doc" name="doc" placeholder="เช่น docs/thai-docx.md" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-deps">ต้องติดตั้งก่อน</label>
+        <input id="f-deps" name="deps" placeholder="เช่น python3 -m pip install python-docx" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-tagline">ทำอะไร</label>
+      <textarea id="f-tagline" name="tagline" rows="2" required data-error="f-tagline-err"></textarea>
+      <p class="err" id="f-tagline-err"><span aria-hidden="true">!</span> บอกสั้น ๆ ว่า skill นี้ทำอะไร</p>
+    </div>
+    <div class="field">
+      <label for="f-goodFor">เหมาะกับ</label>
+      <input id="f-goodFor" name="goodFor" placeholder="เช่น รายงาน · บันทึกข้อความ">
+    </div>
+    <div class="field">
+      <label for="f-examples">ตัวอย่างคำสั่ง (บรรทัดละ 1 ตัวอย่าง)</label>
+      <textarea id="f-examples" name="examples" rows="3" required data-error="f-examples-err"></textarea>
+      <p class="err" id="f-examples-err"><span aria-hidden="true">!</span> ใส่ตัวอย่างอย่างน้อย 1 บรรทัด</p>
+    </div>
+    <div class="field">
+      <label for="f-cli">คำสั่งรันเอง (ไม่บังคับ)</label>
+      <input id="f-cli" name="cli" autocomplete="off" spellcheck="false">
+    </div>
+    <label class="check"><input type="checkbox" name="needsCode" id="f-needsCode"> ต้องใช้แอปที่รันโค้ดได้</label>
+
+    <fieldset class="fs">
+      <legend>ใช้ได้ที่ไหน</legend>
+      <div class="compat-grid" id="compatFields"></div>
+    </fieldset>
+
+    <fieldset class="fs">
+      <legend>ตัวอย่างก่อน / หลัง</legend>
+      <p class="hint" id="baCustomNote" hidden>skill นี้ใช้ตัวอย่างแบบพิเศษที่สร้างจากผลรันจริง แก้ได้เฉพาะหมายเหตุ</p>
+      <div class="field">
+        <label for="f-baNote">หมายเหตุที่มา</label>
+        <input id="f-baNote" name="baNote" placeholder="เช่น ตัวอย่างจาก SKILL.md">
+      </div>
+      <div id="pairRows" class="pair-rows"></div>
+      <button type="button" class="btn ghost small" id="addPair">เพิ่มคู่ก่อน / หลัง</button>
+    </fieldset>
+
+    <div class="dfoot">
+      <p class="unsaved" id="skillUnsaved">มีการแก้ไขที่ยังไม่บันทึก</p>
+      <div class="dbtns">
+        <button type="button" class="btn danger-ghost" data-discard>ทิ้งการแก้ไข</button>
+        <button type="button" class="btn ghost" data-cancel>ยกเลิก</button>
+        <button type="submit" class="btn">บันทึก</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="codeDialog" aria-labelledby="codeDialogTitle">
+  <form id="codeForm" class="dform">
+    <h1 id="codeDialogTitle" class="dtitle">แก้ไข prompt code</h1>
+    <div class="grid2">
+      <div class="field">
+        <label for="c-code">โค้ด</label>
+        <input id="c-code" name="code" required pattern="/[A-Za-z0-9-]+" data-error="c-code-err" placeholder="/mindmap" autocomplete="off" spellcheck="false">
+        <p class="err" id="c-code-err"><span aria-hidden="true">!</span> โค้ดต้องขึ้นต้นด้วย / ตามด้วยตัวอักษรหรือตัวเลข</p>
+      </div>
+      <div class="field">
+        <label for="c-clip">มาจากคลิป</label>
+        <select id="c-clip" name="clip" required></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-what">ทำอะไร</label>
+      <input id="c-what" name="what" required data-error="c-what-err">
+      <p class="err" id="c-what-err"><span aria-hidden="true">!</span> บอกสั้น ๆ ว่าโค้ดนี้ทำอะไร</p>
+    </div>
+    <fieldset class="fs">
+      <legend>ใช้ได้ใน</legend>
+      <label class="check"><input type="radio" name="w" value="both" checked> ทั้ง Claude และ ChatGPT</label>
+      <label class="check"><input type="radio" name="w" value="gpt"> ChatGPT เท่านั้น</label>
+    </fieldset>
+    <div class="field">
+      <label for="c-alt">ประโยคที่ใช้แทนใน Claude</label>
+      <input id="c-alt" name="alt" placeholder="เช่น ทำ mind map ของหนังสือที่แนบมา">
+      <p class="hint">ใส่เฉพาะโค้ดที่ใช้ได้ทั้งคู่</p>
+    </div>
+    <div class="dfoot">
+      <p class="unsaved" id="codeUnsaved">มีการแก้ไขที่ยังไม่บันทึก</p>
+      <div class="dbtns">
+        <button type="button" class="btn danger-ghost" data-discard>ทิ้งการแก้ไข</button>
+        <button type="button" class="btn ghost" data-cancel>ยกเลิก</button>
+        <button type="submit" class="btn">บันทึก</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" closedby="any" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <form method="dialog" class="dform small">
+    <h1 id="confirmTitle" class="dtitle">ยืนยัน</h1>
+    <p id="confirmText"></p>
+    <div class="dbtns">
+      <button value="cancel" class="btn ghost" autofocus>ยกเลิก</button>
+      <button value="ok" class="btn danger">ลบ</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>
