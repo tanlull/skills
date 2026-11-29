@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sarabun:wght@400;700&display=swap">
 <style>
 /* Layout: a field manual — sticky search rail on top, then quick start, skill "index cards", a compatibility grid and a filterable code table. */
 :root{
@@ -10,6 +10,7 @@
   --accent:#0b6a57; --accent-ink:#ffffff; --accent-soft:#dcefe8;
   --claude:#a5522c; --claude-soft:#f6e6dc; --gpt:#1f6597; --gpt-soft:#dfecf6;
   --warn:#8a5a00; --warn-soft:#fbefd2; --mark:#ffe27a; --code-bg:#eef2f0;
+  --before:#a3403a; --before-soft:#f8e7e5;
   --f-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -19,12 +20,14 @@
   --paper:#0e1412; --surface:#151e1b; --ink:#e3ebe8; --muted:#95a6a0; --line:#2a3733;
   --accent:#4cc2a3; --accent-ink:#06231c; --accent-soft:#163a31;
   --claude:#e7976c; --claude-soft:#3a2418; --gpt:#7bb8e3; --gpt-soft:#172c3c;
-  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623; color-scheme:dark}}
+  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623;
+  --before:#f0968e; --before-soft:#3a1d1b; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0e1412; --surface:#151e1b; --ink:#e3ebe8; --muted:#95a6a0; --line:#2a3733;
   --accent:#4cc2a3; --accent-ink:#06231c; --accent-soft:#163a31;
   --claude:#e7976c; --claude-soft:#3a2418; --gpt:#7bb8e3; --gpt-soft:#172c3c;
-  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623; color-scheme:dark}
+  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623;
+  --before:#f0968e; --before-soft:#3a1d1b; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
@@ -145,6 +148,32 @@ select{font:inherit;font-size:.88rem;padding:5px 10px;border-radius:8px;border:1
 .callout{display:flex;gap:14px;background:var(--warn-soft);border-radius:var(--r);padding:14px 18px;margin-bottom:18px;font-size:.93rem}
 .callout strong{color:var(--warn)}
 .empty{padding:28px;text-align:center;color:var(--muted)}
+/* before / after */
+.ba{border-top:1px solid var(--line);padding:18px 22px 20px}
+.ba-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.ba-head .note{margin:0}
+.pairs{display:grid;gap:14px}
+.pair-label{font-size:.85rem;font-weight:600;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.side{border-radius:8px;padding:10px 12px;font-size:.92rem;min-width:0;position:relative}
+.side::before{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.side.b{background:var(--before-soft)}
+.side.b::before{content:"ก่อน";color:var(--before)}
+.side.a{background:var(--accent-soft)}
+.side.a::before{content:"หลัง";color:var(--accent)}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.wrapbox{font-family:"Sarabun","IBM Plex Sans Thai",sans-serif;font-size:17px;line-height:1.6;max-width:30em;background:var(--surface);border:1px dashed var(--line);padding:8px 10px;border-radius:6px;margin-top:4px}
+.wrapbox .ch{display:inline-block;max-width:100%;word-break:break-all}
+.wrapbox .w{white-space:nowrap}
+.zw{color:var(--accent);font-weight:700}
+.slide{container-type:inline-size;aspect-ratio:4/3;max-width:100%;background:#ffffff;color:#1b1b1b;border:1px solid var(--line);border-radius:6px;padding:4cqi 5cqi;overflow:hidden;display:flex;flex-direction:column;gap:1.5cqi;margin-top:4px}
+.slide p{line-height:1.15}
+.xml{font-family:var(--f-mono);font-size:.74rem;background:var(--code-bg);border-radius:6px;padding:8px 10px;margin-top:8px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.sizes{font-size:.85rem;margin-top:10px}
+.sizes td,.sizes th{padding:4px 10px}
+.scenes{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;counter-reset:sc}
+.scenes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:.88rem;background:var(--surface);border-radius:6px;padding:6px 8px}
+.scenes li b{font-family:var(--f-mono);font-weight:500;font-size:.75rem;color:var(--accent);white-space:nowrap;padding-top:2px}
 footer{padding-block:32px 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:24px}
 @media (prefers-reduced-motion:no-preference){.copy,.chip,.picker button{transition:background .15s,border-color .15s}}
 </style>
@@ -358,6 +387,86 @@ const SKILLS = [
   }
 ];
 
+/* Before / after. Text pairs are quoted from each skill's SKILL.md.
+   thai-docx and thai-slide-fonts numbers come from running the skill's own scripts on the sample below. */
+const DOCX_BEFORE = "ปัญญาประดิษฐ์กำลังเปลี่ยนวิธีการเรียนการสอนในมหาวิทยาลัยไทย นักศึกษาใช้เครื่องมือเหล่านี้ช่วยสรุปบทเรียนและเตรียมสอบ แต่ผู้สอนต้องออกแบบการประเมินผลใหม่เพื่อวัดความเข้าใจจริง";
+const DOCX_AFTER = "ปัญญาประดิษฐ์​กำลัง​เปลี่ยน​วิธี​การเรียน​การสอน​ใน​มหาวิทยาลัย​ไทย นักศึกษา​ใช้​เครื่องมือ​เหล่านี้​ช่วย​สรุป​บทเรียน​และ​เตรียม​สอบ แต่​ผู้สอน​ต้อง​ออกแบบ​การประเมินผล​ใหม่​เพื่อ​วัด​ความเข้าใจ​จริง";
+
+const BA = {
+  "academic-paper-writer": {
+    note:"2 คู่แรกยกมาจาก SKILL.md · 2 คู่หลังเขียนตามตารางคำต้องห้ามใน SKILL.md",
+    pairs:[
+      {label:"เขียนให้เจาะจง ไม่ลอย ๆ", b:"Previous studies have shown that technology enhances learning outcomes.", a:"Hattie's (2023) meta-analysis of 1,200 studies found that interactive simulations improved test scores by 0.41 SD compared to traditional lectures."},
+      {label:"ชื่อเปเปอร์ที่บอกผลลัพธ์", b:"The Effects of Collaborative Learning on Student Achievement", a:"Peer Tutoring Outperforms Group Projects: A Randomized Trial in Thai Secondary Mathematics Classrooms"},
+      {label:"ตัดคำที่ทำให้ดูเป็น AI", b:"This study delves into the multifaceted landscape of online learning and utilizes a holistic approach.", a:"This study examines online learning from several angles and uses an integrated approach."},
+      {label:"ภาษาไทยเชิงวิชาการ", b:"ผลการวิจัยส่งผลกระทบในเชิงบวกอย่างมหาศาล และเป็นสิ่งที่มีความสำคัญอย่างยิ่งยวด", a:"ผลการวิจัยส่งผลดี และสำคัญต่อการออกแบบหลักสูตร"}
+    ]
+  },
+  "humanizer": {
+    note:"ตัวอย่างจาก SKILL.md ของ humanizer (MIT)",
+    pairs:[
+      {label:"อวดความสำคัญเกินจริง", b:"The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain.", a:"The Statistical Institute of Catalonia was established in 1989 to collect and publish regional statistics independently from Spain's national statistics office."},
+      {label:"วลี -ing ที่เติมให้ดูลึก", b:"The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes, reflecting the community's deep connection to the land.", a:"The temple uses blue, green, and gold colors. The architect said these were chosen to reference local bluebonnets and the Gulf coast."},
+      {label:"ใช้ em dash (—) เยอะ", b:"The new policy — announced without warning — affects thousands of workers.", a:"The new policy, announced without warning, affects thousands of workers."},
+      {label:"รายการหัวข้อตัวหนา", b:"- **Performance:** Performance has been enhanced through optimized algorithms.\n- **Security:** Security has been strengthened with end-to-end encryption.", a:"The update speeds up load times through optimized algorithms and adds end-to-end encryption."}
+    ]
+  },
+  "thai-docx": {custom:"docx", note:"ผลจริงจาก scripts/thai_docx.py · กล่องด้านล่างจำลองการตัดบรรทัดแบบ Word"},
+  "thai-slide-fonts": {custom:"slides", note:"ผลจริงจาก apply_fonts(scale=1.5, min_size=24) กับสไลด์ตัวอย่าง"},
+  "thai-editorial-motion": {custom:"motion", note:"ตัวอย่างโครงเรื่องตามขั้นตอนของ skill (ยังไม่ได้ render วิดีโอจริง)"}
+};
+
+function pairHtml(p){
+  const fmt = t => hl(t).replace(/\n/g,"<br>");
+  return `<div><div class="pair-label">${hl(p.label)}</div><div class="pair"><div class="side b">${fmt(p.b)}</div><div class="side a">${fmt(p.a)}</div></div></div>`;
+}
+function docxHtml(){
+  const before = DOCX_BEFORE.split(" ").map(c=>`<span class="ch">${esc(c)}</span>`).join(" ");
+  const after = DOCX_AFTER.split(" ").map(c=>c.split("​").map(w=>`<span class="w">${esc(w)}</span>`).join("<wbr>")).join(" ");
+  const marked = esc(DOCX_AFTER).replace(/​/g,'<span class="zw">|</span>');
+  return `<div class="pair">
+    <div class="side b">Word ตัดบรรทัดได้แค่ที่ช่องว่าง: ข้อความนี้มี <b>2</b> จุด บรรทัดจึงขาดก่อนเวลาและเหลือที่ว่างด้านขวา<div class="wrapbox">${before}</div></div>
+    <div class="side a">หลังแทรก zero-width space: มีจุดตัดบรรทัด <b>28</b> จุด ข้อความจึงเต็มบรรทัด<div class="wrapbox">${after}</div></div>
+  </div>
+  <p class="note" style="margin-top:10px">ข้อความที่ script ส่งออก (<span class="zw">|</span> = zero-width space ที่มองไม่เห็นในเอกสารจริง):</p>
+  <div class="xml" style="font-family:'Sarabun',var(--f-body);font-size:.9rem">${marked}</div>`;
+}
+function slidesHtml(){
+  const rows = [["หัวข้อ",20,30],["เนื้อหา",14,24],["ที่มา",10,24]];
+  const text = ["ผลการสำรวจการใช้ AI ของนักศึกษา","นักศึกษา 72% ใช้ AI ช่วยสรุปบทเรียนทุกสัปดาห์","ที่มา: แบบสอบถาม 2026"];
+  const slide = (i,fam) => `<div class="slide" style="font-family:${fam}">${text.map((t,k)=>`<p style="font-size:${(rows[k][i]/720*100/0.9).toFixed(2)}cqi;${k===0?"font-weight:700":""}">${esc(t)}</p>`).join("")}</div>`;
+  return `<div class="pair">
+    <div class="side b">ฟอนต์เล็ก และตั้งแค่ <code>a:latin</code> ภาษาไทยจึงอาจแสดงเป็นฟอนต์อื่น${slide(1,"Arial,sans-serif")}<div class="xml">&lt;a:rPr sz="2000" b="1"&gt;&lt;a:latin typeface="Arial"/&gt;&lt;/a:rPr&gt;</div></div>
+    <div class="side a">ขยาย 1.5 เท่า ไม่ต่ำกว่า 24pt และตั้งฟอนต์ไทยครบ 3 ช่อง${slide(2,"'Sarabun',sans-serif")}<div class="xml">&lt;a:rPr sz="3000" b="1"&gt;&lt;a:latin typeface="TH Sarabun New"/&gt;&lt;a:ea typeface="TH Sarabun New"/&gt;&lt;a:cs typeface="TH Sarabun New"/&gt;&lt;/a:rPr&gt;</div></div>
+  </div>
+  <table class="sizes"><thead><tr><th>ข้อความ</th><th>ก่อน</th><th>หลัง</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="mono">${r[1]} pt</td><td class="mono">${r[2]} pt${r[1]*1.5<r[2]?" <small style='color:var(--muted)'>(ยกขึ้นถึงขั้นต่ำ)</small>":""}</td></tr>`).join("")}</tbody></table>
+  <p class="note">สไลด์จำลองใช้ฟอนต์ Sarabun จาก Google Fonts แทน TH Sarabun New ขนาดตัวอักษรเทียบตามสัดส่วนสไลด์ 10 × 7.5 นิ้ว (ค่าเริ่มต้นของ python-pptx)</p>`;
+}
+function motionHtml(){
+  const scenes = [
+    ["Hook 0–5s","ฝากเงิน 1,000 บาท ดอกเบี้ย 5% ต่อปี 30 ปีผ่านไปได้เท่าไร?"],
+    ["คำถาม 5–12s","ทำไมดอกเบี้ยทบต้นโตเร็วกว่าดอกเบี้ยธรรมดา"],
+    ["ตัวอย่าง 12–25s","ดอกเบี้ยธรรมดา: 1,000 + (50 × 30) = 2,500 บาท"],
+    ["ตัวอย่าง 25–40s","ดอกเบี้ยทบต้น: 1,000 × 1.05³⁰ ≈ 4,322 บาท กราฟสองเส้นค่อย ๆ แยกออกจากกัน"],
+    ["สรุป 40–52s","ดอกเบี้ยรอบก่อนกลายเป็นเงินต้นของรอบถัดไป"],
+    ["CTA 52–60s","ลองคำนวณเงินออมของตัวเองดู"]
+  ];
+  return `<div class="pair">
+    <div class="side b">สิ่งที่คุณพิมพ์<div class="wrapbox" style="font-family:var(--f-body)">ทำวิดีโอ motion graphic แนวตั้ง 60 วินาที อธิบายเรื่อง ดอกเบี้ยทบต้น</div></div>
+    <div class="side a">โครงเรื่องที่ skill วางก่อน render เป็น MP4 1080×1920, 30 fps<ol class="scenes">${scenes.map(s=>`<li><b>${s[0]}</b><span>${esc(s[1])}</span></li>`).join("")}</ol></div>
+  </div>`;
+}
+function baHtml(s){
+  const d = BA[s.id]; if(!d) return "";
+  const inner = d.pairs ? `<div class="pairs">${d.pairs.map(pairHtml).join("")}</div>`
+    : d.custom==="docx" ? docxHtml() : d.custom==="slides" ? slidesHtml() : motionHtml();
+  return `<div class="ba"><div class="ba-head"><span class="label" style="margin:0">ก่อน / หลัง ใช้ skill</span><p class="note">${d.note}</p></div>${inner}</div>`;
+}
+function baHay(id){
+  const d = BA[id]; if(!d) return "";
+  return d.pairs ? d.pairs.map(p=>p.label+" "+p.b+" "+p.a).join(" ") : d.note+" ก่อน หลัง before after";
+}
+
 const CLIPS = [
   {n:1, title:"เรียนเร็วขึ้น 10 เท่า", page:"ลี่ลองให้ – Your Tech Mate", how:"พิมพ์โค้ดตามด้วยหัวข้อที่อยากเรียน"},
   {n:2, title:"แปลงภาพถ่าย", page:"Qi AI & Tech", how:"อัปโหลดรูป 1 รูป แล้วพิมพ์ทีละโค้ด"},
@@ -476,7 +585,7 @@ function renderPicker(){
 
 function skillHay(s){
   return [s.id,s.tagline,s.goodFor,...s.examples,s.deps||"",s.cli||"",s.file||"",(s.steps||[]).join(" "),
-    Object.values(s.compat).map(v=>v[1]||"").join(" "),"skill"].join(" ");
+    Object.values(s.compat).map(v=>v[1]||"").join(" "),"skill",baHay(s.id)].join(" ");
 }
 
 function installBlock(s){
@@ -536,6 +645,7 @@ function renderCards(){
         </div>
         <div>${installBlock(s)}</div>
       </div>
+      ${baHtml(s)}
       ${s.steps?`<details class="more" ${query?"open":""}><summary>ขั้นตอนการทำงานของ skill (8 ขั้น)</summary><ol>${s.steps.map(x=>`<li>${hl(x.replace(/<\/?b>/g,""))}</li>`).join("")}</ol></details>`:""}
     </article>`;
   }).join("");
