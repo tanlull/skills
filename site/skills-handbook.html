@@ -1,0 +1,621 @@
+<title>AI Skills Handbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field manual — sticky search rail on top, then quick start, skill "index cards", a compatibility grid and a filterable code table. */
+:root{
+  --paper:#f3f6f5; --surface:#ffffff; --ink:#15201d; --muted:#596a65; --line:#d6dfdb;
+  --accent:#0b6a57; --accent-ink:#ffffff; --accent-soft:#dcefe8;
+  --claude:#a5522c; --claude-soft:#f6e6dc; --gpt:#1f6597; --gpt-soft:#dfecf6;
+  --warn:#8a5a00; --warn-soft:#fbefd2; --mark:#ffe27a; --code-bg:#eef2f0;
+  --f-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1412; --surface:#151e1b; --ink:#e3ebe8; --muted:#95a6a0; --line:#2a3733;
+  --accent:#4cc2a3; --accent-ink:#06231c; --accent-soft:#163a31;
+  --claude:#e7976c; --claude-soft:#3a2418; --gpt:#7bb8e3; --gpt-soft:#172c3c;
+  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1412; --surface:#151e1b; --ink:#e3ebe8; --muted:#95a6a0; --line:#2a3733;
+  --accent:#4cc2a3; --accent-ink:#06231c; --accent-soft:#163a31;
+  --claude:#e7976c; --claude-soft:#3a2418; --gpt:#7bb8e3; --gpt-soft:#172c3c;
+  --warn:#f0c062; --warn-soft:#3a2d10; --mark:#6d5a10; --code-bg:#1b2623; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+h3{font-size:1.25rem}
+p{margin:0}
+code,pre,.mono{font-family:var(--f-mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+
+/* top rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.rail .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.search{flex:1 1 280px;position:relative;min-width:0}
+.search input{width:100%;font:inherit;font-size:1rem;padding:10px 44px 10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+.search input:focus{border-color:var(--accent);outline:none}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:999px}
+.nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.result-line{font-size:.85rem;color:var(--muted);width:100%}
+.result-line[hidden]{display:none}
+
+/* hero */
+.hero{padding-block:48px 28px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);margin-top:10px;max-width:18ch}
+.hero .lede{margin-top:14px;max-width:62ch;color:var(--muted);font-size:1.06rem}
+.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.stats div{font-size:.9rem;color:var(--muted)}
+.stats b{display:block;font-family:var(--f-display);font-size:1.8rem;color:var(--ink);font-variant-numeric:tabular-nums}
+
+section{padding-block:36px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head p{color:var(--muted);max-width:60ch;margin-top:6px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--accent);padding-top:14px}
+.step::before{counter-increment:s;content:"ขั้นที่ " counter(s);font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.05em}
+.step h3{margin:4px 0 6px;font-size:1.1rem}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* platform picker */
+.picker{display:flex;gap:8px;flex-wrap:wrap}
+.picker button{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.howto{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.howto ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.howto .aside{border-left:1px solid var(--line);padding-left:20px;font-size:.93rem;color:var(--muted)}
+.howto .aside h4{margin:0 0 6px;font-family:var(--f-display);color:var(--ink);font-size:1rem}
+@media (max-width:760px){.howto{grid-template-columns:1fr}.howto .aside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+
+/* skill cards */
+.cards{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;padding:20px 22px 14px;align-items:start}
+.card-top h3{font-family:var(--f-mono);font-weight:500;font-size:1.15rem}
+.card-top .tagline{margin-top:6px;max-width:68ch}
+.meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:2px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.pill.ok{background:var(--accent-soft);color:var(--ink)}
+.pill.claude{background:var(--claude-soft);color:var(--claude)}
+.pill.gpt{background:var(--gpt-soft);color:var(--gpt)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.plain{border-color:var(--line);color:var(--muted)}
+.card-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.card-body > div{padding:16px 22px;min-width:0}
+.card-body > div + div{border-left:1px solid var(--line)}
+.label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.examples{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.examples li{display:flex;gap:8px;align-items:flex-start;background:var(--paper);border-radius:8px;padding:8px 10px;font-size:.93rem}
+.examples li span{flex:1;min-width:0}
+.req{font-size:.9rem;color:var(--muted);margin-top:12px}
+@media (max-width:760px){.card-top{grid-template-columns:1fr}.meta{justify-content:flex-start}.card-body{grid-template-columns:1fr}.card-body > div + div{border-left:0;border-top:1px solid var(--line)}}
+
+.codeblock{position:relative;background:var(--code-bg);border-radius:8px;margin-top:6px}
+.codeblock pre{margin:0;padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.codeblock .copy{position:absolute;top:6px;right:6px}
+.copy{font:inherit;font-size:.75rem;padding:3px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.copy:hover{border-color:var(--accent)}
+.copy.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs{display:flex;gap:4px;margin-bottom:4px}
+.tabs button{font:inherit;font-size:.82rem;padding:4px 10px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+details.more{border-top:1px solid var(--line);padding:12px 22px}
+details.more summary{cursor:pointer;font-size:.92rem;color:var(--accent)}
+details.more ol{margin:10px 0 4px;padding-left:1.3em;font-size:.93rem;display:grid;gap:4px}
+
+/* matrix */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+.dot{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.dot.y{color:var(--accent)} .dot.l{color:var(--warn)} .dot.n{color:var(--muted)}
+.dot.n::before{background:none;border:1.5px solid currentColor}
+.dot small{color:var(--muted);font-size:.8rem}
+
+/* codes */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-size:.88rem;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+select{font:inherit;font-size:.88rem;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.codes td.c{font-family:var(--f-mono);white-space:nowrap}
+.codes td.src{color:var(--muted);font-size:.85rem;min-width:150px}
+.codes .alt{display:block;margin-top:6px;font-size:.86rem;color:var(--muted)}
+.codes .alt b{color:var(--claude);font-weight:500}
+.callout{display:flex;gap:14px;background:var(--warn-soft);border-radius:var(--r);padding:14px 18px;margin-bottom:18px;font-size:.93rem}
+.callout strong{color:var(--warn)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.copy,.chip,.picker button{transition:background .15s,border-color .15s}}
+</style>
+
+<header class="rail">
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>AI Skills Handbook</div>
+    <label class="search" for="q">
+      <span hidden>ค้นหา</span>
+      <input id="q" type="search" placeholder="ค้นหา skill, คำสั่ง, prompt code เช่น docx, /mindmap, สไลด์" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <nav class="nav" aria-label="หัวข้อ">
+      <a href="#start">เริ่มต้น</a><a href="#skills">Skills</a><a href="#compat">ใช้ได้ที่ไหน</a><a href="#codes">Prompt codes</a>
+    </nav>
+    <div class="result-line" id="resultLine" hidden></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">คู่มือสำหรับนักศึกษา · github.com/tanlull/skills</div>
+    <h1>ติดตั้งและใช้ Skills ให้ AI ทำงานเก่งขึ้น</h1>
+    <p class="lede">Skill คือโฟลเดอร์ที่มีไฟล์ <code>SKILL.md</code> สอน AI ให้ทำงานเฉพาะเรื่อง เช่น ทำ Word ภาษาไทยไม่ตัดบรรทัดผิด หรือเขียนเปเปอร์ไม่ให้ฟังเหมือน AI ใช้ได้ทั้ง Claude และ ChatGPT/Codex หน้านี้มีวิธีติดตั้ง ตัวอย่างการสั่ง และ prompt ให้ agent ติดตั้งให้</p>
+    <div class="stats">
+      <div><b id="nSkills">5</b>skills</div>
+      <div><b id="nCodes">36</b>prompt codes</div>
+      <div><b>4</b>แอปที่รองรับ</div>
+    </div>
+  </div>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>เริ่มต้นใน 3 ขั้น</h2><p>เลือกแอปที่คุณใช้ด้านล่าง แล้วคำสั่งติดตั้งในทุกการ์ดจะเปลี่ยนตามแอปนั้น</p></div></div>
+      <div class="steps">
+        <div class="step"><h3>เลือกแอปที่ใช้</h3><p>Claude.ai, Claude Code, Codex หรือ ChatGPT วิธีติดตั้งแต่ละแอปไม่เหมือนกัน</p></div>
+        <div class="step"><h3>ติดตั้ง skill</h3><p>อัปโหลดไฟล์ รันคำสั่ง หรือคัดลอก prompt ไปวางให้ agent ติดตั้งให้ (ง่ายสุด)</p></div>
+        <div class="step"><h3>สั่งงานเป็นภาษาปกติ</h3><p>ไม่ต้องเรียกชื่อ skill AI จะเลือกใช้เองเมื่อคำขอตรงกับ skill ดูตัวอย่างในแต่ละการ์ด</p></div>
+      </div>
+
+      <div style="margin-top:28px">
+        <span class="label">ฉันใช้</span>
+        <div class="picker" role="group" aria-label="เลือกแอป" id="picker"></div>
+        <div class="howto" id="howto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Skills</h2><p>แต่ละการ์ดมีตัวอย่างคำสั่ง คำสั่งติดตั้ง และ prompt สำหรับ agent กดปุ่ม "คัดลอก" แล้ววางได้เลย</p></div></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="cardsEmpty" hidden>ไม่พบ skill ที่ตรงกับคำค้น</div>
+    </div>
+  </section>
+
+  <section id="compat">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>ใช้ได้ที่ไหน</h2><p>ทุก skill ใช้รูปแบบ SKILL.md มาตรฐานเดียวกัน แต่ skill ที่ต้องรันโค้ดจะใช้ได้เฉพาะแอปที่รัน Python ได้</p></div></div>
+      <div class="scroll"><table id="matrix"></table></div>
+      <p class="note"><span class="dot y">ใช้ได้</span> &nbsp; <span class="dot l">ใช้ได้บางส่วน / มีเงื่อนไข</span> &nbsp; <span class="dot n">ใช้ไม่ได้</span></p>
+    </div>
+  </section>
+
+  <section id="codes">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Prompt codes จากคลิป Facebook</h2><p>36 โค้ดจาก 8 คลิป ที่เพจต่าง ๆ แจก แยกว่าใช้ใน Claude ได้หรือไม่</p></div></div>
+      <div class="callout"><div><strong>อ่านก่อนใช้:</strong> โค้ดเหล่านี้ไม่ใช่ฟีเจอร์จริงของ ChatGPT เป็นแค่ชื่อเรียก prompt ยาว ๆ ที่เพจแจก (มักส่งทาง DM) พิมพ์แค่โค้ดอาจได้ผลไม่เหมือนในคลิป ใน Claude ให้พิมพ์บอกงานเป็นประโยคแทน ดูประโยคตัวอย่างใต้โค้ดที่ใช้ได้ทั้งคู่ และ AI สร้างภาพมักสะกดภาษาไทยผิด</div></div>
+      <div class="filters" style="margin-bottom:14px">
+        <button class="chip" data-w="all" aria-pressed="true">ทั้งหมด</button>
+        <button class="chip" data-w="both" aria-pressed="false">ใช้ได้ทั้ง Claude และ ChatGPT</button>
+        <button class="chip" data-w="gpt" aria-pressed="false">ChatGPT เท่านั้น</button>
+        <label for="clip" hidden>คลิป</label>
+        <select id="clip"><option value="">ทุกคลิป</option></select>
+      </div>
+      <div class="scroll"><table class="codes"><thead><tr><th>โค้ด</th><th>ทำอะไร</th><th>ใช้ได้ใน</th><th>มาจากคลิป</th><th></th></tr></thead><tbody id="codeRows"></tbody></table></div>
+      <div class="empty" id="codesEmpty" hidden>ไม่พบ prompt code ที่ตรงกับคำค้นหรือตัวกรอง</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">ไฟล์ skill ทั้งหมดอยู่ที่ <a href="https://github.com/tanlull/skills" target="_blank" rel="noopener">github.com/tanlull/skills</a> · คู่มือการใช้ skills ใน ChatGPT: <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener">learn.chatgpt.com/docs/build-skills</a> · humanizer ใช้สัญญาอนุญาต MIT</div>
+</footer>
+
+<script>
+const REPO = "https://github.com/tanlull/skills";
+const RAW = REPO + "/raw/main/";
+const BLOB = REPO + "/blob/main/";
+
+const PLATFORMS = [
+  {id:"claudeai", name:"Claude.ai (เว็บ/แอป)"},
+  {id:"claudecode", name:"Claude Code", dir:"~/.claude/skills", agent:"Claude Code"},
+  {id:"codex", name:"Codex", dir:"~/.codex/skills", agent:"Codex"},
+  {id:"chatgpt", name:"ChatGPT"}
+];
+
+const HOWTO = {
+  claudeai: {
+    steps:[
+      "ดาวน์โหลดไฟล์ <code>.skill</code> หรือ <code>.zip</code> ของ skill จากปุ่มในการ์ด",
+      "ใน Claude ไปที่ <b>Settings → Capabilities</b> แล้วเปิด <b>Code execution and file creation</b> (จำเป็นสำหรับ thai-docx และ thai-slide-fonts)",
+      "ในส่วน <b>Skills</b> กด <b>Upload skill</b> แล้วเลือกไฟล์ ถ้าระบบไม่รับไฟล์ <code>.skill</code> ให้เปลี่ยนนามสกุลเป็น <code>.zip</code>",
+      "เปิดแชตใหม่แล้วสั่งงานตามตัวอย่าง Claude จะเรียกใช้ skill เอง"
+    ],
+    aside:"<h4>ไม่อยากติดตั้ง?</h4>แนบไฟล์ <code>SKILL.md</code> (ปุ่ม \"ดู SKILL.md\" ในการ์ด) ลงในแชต แล้วพิมพ์ว่า <i>\"อ่านไฟล์นี้แล้วทำงานตาม skill นี้: ...\"</i> ใช้ได้กับทุกแอปแชต"
+  },
+  claudecode: {
+    steps:[
+      "เปิด Terminal (macOS/Linux) แล้ววางคำสั่งติดตั้งจากการ์ด skill จะถูกวางไว้ที่ <code>~/.claude/skills/&lt;ชื่อ&gt;/SKILL.md</code>",
+      "หรือคัดลอก <b>Prompt ให้ agent</b> ไปวางใน Claude Code แล้วให้มันติดตั้งให้ (ใช้ได้ทั้ง Windows)",
+      "ถ้าอยากให้ skill ใช้เฉพาะโปรเจกต์เดียว ให้วางไว้ที่ <code>.claude/skills/</code> ในโฟลเดอร์โปรเจกต์แทน",
+      "เริ่ม session ใหม่ แล้วถามว่า <i>\"มี skill อะไรบ้าง\"</i> เพื่อตรวจว่าเห็น skill แล้ว"
+    ],
+    aside:"<h4>skill ที่ใช้ Python</h4>thai-docx และ thai-slide-fonts ต้องติดตั้ง package ก่อน คำสั่ง <code>pip</code> อยู่ในการ์ดของแต่ละตัว"
+  },
+  codex: {
+    steps:[
+      "เปิด Terminal แล้ววางคำสั่งติดตั้งจากการ์ด skill จะถูกวางไว้ที่ <code>~/.codex/skills/&lt;ชื่อ&gt;/SKILL.md</code>",
+      "หรือคัดลอก <b>Prompt ให้ agent</b> ไปวางใน Codex ให้มันติดตั้งให้",
+      "รีสตาร์ต Codex ถ้ายังไม่เห็น skill ใหม่",
+      "สั่งงานตามตัวอย่างในการ์ด"
+    ],
+    aside:"<h4>ใช้ได้ทั้ง CLI และ IDE</h4>Codex CLI และ Codex extension ใน IDE อ่าน skill จากโฟลเดอร์เดียวกัน"
+  },
+  chatgpt: {
+    steps:[
+      "ChatGPT รองรับ skill รูปแบบ SKILL.md เดียวกัน skill แบบเดี่ยวใช้ได้ใน ChatGPT desktop app และ Codex ส่วน ChatGPT เว็บ/มือถือ ใช้ skill ที่มากับ plugin",
+      "ดูขั้นตอนเพิ่ม skill ล่าสุดที่ <a href=\"https://learn.chatgpt.com/docs/build-skills\" target=\"_blank\" rel=\"noopener\">learn.chatgpt.com/docs/build-skills</a>",
+      "วิธีที่ใช้ได้ทุกที่: แนบไฟล์ <code>SKILL.md</code> ในแชต แล้วพิมพ์ <i>\"อ่านไฟล์นี้แล้วทำงานตาม skill นี้: ...\"</i>",
+      "skill ที่ต้องรัน Python ต้องใช้โหมดที่รันโค้ดได้"
+    ],
+    aside:"<h4>Prompt codes</h4>โค้ดอย่าง <code>/petsticker</code> หรือ <code>/fixlight</code> ต้องใช้ ChatGPT เพราะต้องสร้างหรือแต่งภาพ ดูตารางด้านล่าง"
+  }
+};
+
+const SKILLS = [
+  {
+    id:"academic-paper-writer", file:"academic-paper-writer.skill", layout:"folder", doc:"docs/academic-paper-writer.md",
+    tagline:"ช่วยเขียนและปรับบทความวิจัยสำหรับตีพิมพ์ต่างประเทศ ให้อ่านเหมือนนักวิจัยเขียนเอง ตัดคำแบบ AI อย่าง delve, leverage และอ้างอิงแบบ APA 7",
+    goodFor:"วิทยานิพนธ์ · IS · บทความส่งวารสาร · literature review",
+    examples:[
+      "เขียน abstract ไม่เกิน 250 คำ จากผลวิจัยนี้ สำหรับส่งวารสารด้าน education",
+      "ช่วยตั้งชื่อเปเปอร์ให้น่าอ่าน 5 แบบ จากหัวข้อ: การใช้ chatbot สอนคณิตศาสตร์ ม.ปลาย",
+      "ปรับบท Literature review นี้ให้ไม่ฟังเหมือน AI และจัดอ้างอิงเป็น APA 7"
+    ],
+    deps:null, needsCode:false,
+    compat:{claudeai:["y"],claudecode:["y"],codex:["y"],chatgpt:["y"]}
+  },
+  {
+    id:"humanizer", file:"humanizer-main.zip", layout:"renamed", top:"humanizer-main", doc:"docs/humanizer.md",
+    tagline:"ลบร่องรอยการเขียนแบบ AI ออกจากข้อความ เช่น คำโอ้อวด การใช้ em dash เยอะ การเขียนเป็นชุดละ 3 ข้อ อ้างอิงจากแนวทาง \"Signs of AI writing\" ของ Wikipedia (v2.8.0)",
+    goodFor:"ขัดเกลารายงาน · essay · โพสต์ · อีเมล ภาษาอังกฤษ",
+    examples:[
+      "Humanize this paragraph and list the AI patterns you removed: ...",
+      "ตรวจย่อหน้านี้ว่ามีลักษณะการเขียนแบบ AI ตรงไหน แล้วเขียนใหม่ให้เป็นธรรมชาติ",
+      "Rewrite my cover letter so it sounds like a real person wrote it"
+    ],
+    deps:null, needsCode:false,
+    compat:{claudeai:["y"],claudecode:["y"],codex:["y"],chatgpt:["y"]}
+  },
+  {
+    id:"thai-docx", file:"thai-docx.skill", layout:"folder", doc:"docs/thai-docx.md",
+    tagline:"สร้างไฟล์ Word ภาษาไทยที่ข้อความเต็มบรรทัด ไม่ตัดบรรทัดก่อนเวลา โดยแทรกอักขระ zero-width space ระหว่างคำไทย ใช้ฟอนต์ TH Sarabun New เป็นค่าเริ่มต้น",
+    goodFor:"รายงาน · บันทึกข้อความ · เอกสารวิชาการภาษาไทย",
+    examples:[
+      "ทำรายงานภาษาไทยเรื่อง ผลกระทบของ AI ต่อการศึกษา เป็นไฟล์ Word ฟอนต์ TH Sarabun New 16pt",
+      "แปลงไฟล์ notes.txt นี้เป็น docx ภาษาไทยที่ข้อความไม่ตัดบรรทัดผิด",
+      "ข้อความไทยในไฟล์ Word ไม่เต็มบรรทัด ช่วยสร้างใหม่ให้หน่อย"
+    ],
+    deps:"python3 -m pip install pythainlp python-docx",
+    cli:"python3 scripts/thai_docx.py input.txt -o output.docx --font \"TH Sarabun New\" --size 14",
+    needsCode:true,
+    compat:{claudeai:["l","เปิด code execution"],claudecode:["y"],codex:["y"],chatgpt:["l","ต้องรันโค้ดได้"]}
+  },
+  {
+    id:"thai-slide-fonts", file:"thai-slide-fonts.skill", layout:"flat", doc:"docs/thai-slide-fonts.md",
+    tagline:"ทำให้ตัวหนังสือในสไลด์ PowerPoint อ่านง่าย แก้ฟอนต์ไทยเพี้ยน (ตั้งค่า a:cs ที่ python-pptx ไม่ตั้งให้) และขยายฟอนต์ให้ใหญ่พอสำหรับโปรเจกเตอร์ แก้เฉพาะฟอนต์ ไม่ยุ่งกับสีหรือ layout",
+    goodFor:"สไลด์นำเสนองาน · สไลด์สัมมนา · แก้ไฟล์ .pptx ที่มีอยู่",
+    examples:[
+      "ขยายฟอนต์ในไฟล์ lecture.pptx ให้อ่านง่ายบนโปรเจกเตอร์ ขั้นต่ำ 24pt",
+      "ฟอนต์ไทยในสไลด์นี้เพี้ยน ช่วยแก้ให้เป็น TH Sarabun New",
+      "สร้างสไลด์ 5 หน้าเรื่อง Thai culture ที่ตัวหนังสือใหญ่อ่านง่าย"
+    ],
+    deps:"python3 -m pip install python-pptx",
+    cli:"python3 scripts/thai_fonts.py in.pptx out.pptx 1.3 22",
+    needsCode:true,
+    compat:{claudeai:["l","เปิด code execution"],claudecode:["y"],codex:["y"],chatgpt:["l","ต้องรันโค้ดได้"]}
+  },
+  {
+    id:"thai-editorial-motion", file:null, layout:null, doc:null,
+    tagline:"สร้างวิดีโอ motion graphic ภาษาไทยจากหัวข้อเดียว แนวตั้ง 1080×1920, 30 fps ยาวราว 60 วินาที สร้างด้วย Remotion + React/TypeScript",
+    goodFor:"คลิปอธิบายความรู้ · Reels · Shorts",
+    examples:[
+      "ทำวิดีโอ motion graphic แนวตั้ง 60 วินาที อธิบายเรื่อง ดอกเบี้ยทบต้น",
+      "ทำคลิปสรุปข่าว AI สัปดาห์นี้ 6 ฉาก พร้อมเสียงบรรยายไทย"
+    ],
+    deps:"Node.js 18+ และ Remotion (agent จะติดตั้งให้ในโปรเจกต์)",
+    needsCode:true, missing:true,
+    steps:[
+      "<b>Research</b>: ตั้งคำถามหลักที่วิดีโอต้องตอบ ใช้แหล่งข้อมูลหลัก 3–5 แหล่ง ห้ามแต่งตัวเลข",
+      "<b>Script</b>: 6–10 ฉาก เรียงเป็น Hook → คำถาม → ตัวอย่าง → สรุป → CTA",
+      "<b>Visuals</b>: ใช้ภาพของผู้ใช้ก่อน แล้วภาพทางการ, stock, ภาพ AI และ SVG ทำเอง บันทึกแหล่งที่มาทุกภาพ",
+      "<b>ฟอนต์ไทย</b>: Noto Serif Thai คู่กับ IBM Plex Sans Thai ตัดบรรทัดตามวลี ห้ามแยกสระหรือวรรณยุกต์ออกจากพยัญชนะ",
+      "<b>Motion</b>: การเคลื่อนไหวต้องพาสายตาไปยังสิ่งที่กำลังอธิบาย จังหวะสม่ำเสมอ ไม่ใส่เอฟเฟกต์เกิน",
+      "<b>Audio</b>: ใช้เสียงบรรยาย TTS ภาษาไทยถ้ามี และจับเวลาฉากตามเสียงจริง เพลงเบากว่าเสียงพูด",
+      "<b>Render</b>: ขับทุกแอนิเมชันด้วยหมายเลขเฟรม ไม่ใช้ CSS animation และไม่ใช้ค่าสุ่ม",
+      "<b>QA</b>: ดูวิดีโอที่ render จริง ตรวจที่ขนาดจอมือถือ และตรวจไฟล์ด้วย ffprobe"
+    ],
+    compat:{claudeai:["l","แชตทั่วไปทำได้จำกัด"],claudecode:["y"],codex:["y","ดีที่สุด"],chatgpt:["l","แชตทั่วไปทำได้จำกัด"]}
+  }
+];
+
+const CLIPS = [
+  {n:1, title:"เรียนเร็วขึ้น 10 เท่า", page:"ลี่ลองให้ – Your Tech Mate", how:"พิมพ์โค้ดตามด้วยหัวข้อที่อยากเรียน"},
+  {n:2, title:"แปลงภาพถ่าย", page:"Qi AI & Tech", how:"อัปโหลดรูป 1 รูป แล้วพิมพ์ทีละโค้ด"},
+  {n:3, title:"รูปสัตว์เลี้ยง", page:"Qi AI & Tech", how:"อัปโหลดรูปหมาหรือแมว แล้วพิมพ์ทีละโค้ด"},
+  {n:4, title:"แก้รูปแบบมือโปร", page:"AI ภาพนี้ให้หน่อย", how:"อัปโหลดรูปที่ต้องการแก้ แล้วพิมพ์โค้ด"},
+  {n:5, title:"ลุคผู้ชาย", page:"Qi AI & Tech", how:"อัปโหลดรูปตัวเอง แล้วพิมพ์โค้ด"},
+  {n:6, title:"ภาพโฆษณาสินค้า", page:"Didgitize", how:"อัปโหลดรูปสินค้า แล้วพิมพ์โค้ด"},
+  {n:7, title:"สรุปหนังสือเป็นภาพ", page:"1% Mindshift CEO", how:"แนบไฟล์หนังสือใน ChatGPT แล้วพิมพ์โค้ด"},
+  {n:8, title:"อธิบายทุกอย่างในภาพเดียว", page:"Dewko – กรรมกร AI", how:"แชตปกติ (ไม่ใช่ temporary chat) พิมพ์: โค้ด + หัวข้อ + \"สร้างเป็นภาพ 1 ภาพ\""}
+];
+
+// w: both | gpt ; alt = sentence to type in Claude
+const CODES = [
+  [1,"/interactivevisualizelearning","เรียนผ่านภาพ interactive เช่น จำลองวงโคจรดาวเคราะห์","both","สร้างหน้าเว็บ interactive สอนเรื่องวงโคจรดาวเคราะห์ ให้ปรับค่ามวลและระยะได้"],
+  [1,"/inchatflashcards","Flashcards ในแชตไว้ทบทวนและท่องจำ","both","ทำ flashcards 15 ใบ เรื่องระบบย่อยอาหาร ให้ทวนทีละใบในแชต"],
+  [1,"/blueprint","Infographic หน้าเดียวมีภาพและขั้นตอน เช่น สูตรกัวคาโมเล่ หรือการประกอบคอม","both","ทำ infographic หน้าเดียว ขั้นตอนประกอบคอมพิวเตอร์ พร้อมภาพประกอบแต่ละขั้น"],
+  [1,"/generatehandwrittenimage","โน้ตที่ดูเหมือนเขียนด้วยมือบนกระดาษ","gpt"],
+  [2,"/bts","ภาพสไตล์เบื้องหลังการถ่ายทำ","gpt"],
+  [2,"/adcreative","ภาพโฆษณาแบบมืออาชีพ","gpt"],
+  [2,"/explodeview","ภาพแยกชิ้นส่วนของวัตถุ","gpt"],
+  [2,"/impossibleangle","มุมกล้องที่กล้องจริงถ่ายไม่ได้","gpt"],
+  [2,"/surreal","ภาพศิลปะสไตล์เหนือจริง","gpt"],
+  [3,"/petsticker","เปลี่ยนสัตว์เลี้ยงเป็นสติกเกอร์","gpt"],
+  [3,"/petpassport","หน้าพาสปอร์ตพร้อมรูปสัตว์เลี้ยง","gpt"],
+  [3,"/petmagazine","สัตว์เลี้ยงบนปกนิตยสารแฟชั่น","gpt"],
+  [3,"/pethuman","สัตว์เลี้ยงในร่างมนุษย์","gpt"],
+  [3,"/royalpet","ภาพสัตว์เลี้ยงในชุดราชวงศ์","gpt"],
+  [4,"/fixlight","แสงดูเป็นธรรมชาติ","gpt"],
+  [4,"/deblur","ทำภาพเบลอให้คมชัด","gpt"],
+  [4,"/skyfix","แก้ท้องฟ้าที่ดูหม่น","gpt"],
+  [5,"/newhaircut","ทรงผมใหม่","gpt"],
+  [5,"/suitup","ใส่สูท","gpt"],
+  [5,"/streetfit","ลุคสตรีท","gpt"],
+  [5,"/dreamcar","ถ่ายคู่รถในฝัน","gpt"],
+  [5,"/tattoopreview","ลองดูรอยสัก","gpt"],
+  [5,"/fitnessposter","โปสเตอร์ฟิตเนส","gpt"],
+  [6,"/3Dposter","โปสเตอร์ 3 มิติ","gpt"],
+  [6,"/fashioncampaign","ภาพแคมเปญแฟชั่น","gpt"],
+  [6,"/lightpremium","แสงหรูหรา","gpt"],
+  [6,"/levitation","สินค้าลอยกลางอากาศ","gpt"],
+  [7,"/mindmap","Mind map ของหนังสือทั้งเล่ม (ชื่อโค้ดเดาจากผลลัพธ์)","both","อ่านหนังสือที่แนบมา แล้วทำ mind map สรุปทั้งเล่ม"],
+  [7,"/visualcomics","เล่าเนื้อหาเป็นช่องการ์ตูน (ชื่อโค้ดเดาจากผลลัพธ์)","gpt"],
+  [7,"/sketchnote","สรุปแบบวาดมือ","gpt"],
+  [7,"/flashcard","Flashcards ไว้ทบทวน","both","ทำ flashcards ทบทวนประเด็นสำคัญจากหนังสือที่แนบมา"],
+  [8,"/timelineview","ไทม์ไลน์ เช่น ประวัติ iPhone","both","ทำ timeline ประวัติ iPhone ตั้งแต่รุ่นแรก เป็นภาพหน้าเดียว"],
+  [8,"/anime-explainer","อธิบายสไตล์อนิเมะ เช่น ดอกเบี้ยทบต้น","gpt"],
+  [8,"/explodedview","ภาพแยกชิ้นส่วน เช่น เครื่องชงเอสเปรสโซ (ChatGPT ได้ภาพเหมือนจริง, Claude ได้ diagram เรียบง่าย)","both","วาด diagram แยกชิ้นส่วนเครื่องชงเอสเปรสโซ พร้อมชื่อแต่ละชิ้น"],
+  [8,"/mindmap","Mind map เช่น งานของฝ่ายการตลาด","both","ทำ mind map งานของฝ่ายการตลาด"],
+  [8,"/visualcheatsheet","Cheat sheet แบบภาพ เช่น สูตร Excel ที่ใช้บ่อย","both","ทำ cheat sheet สูตร Excel ที่ใช้บ่อย เป็นหน้าเดียวพร้อมตัวอย่าง"]
+].map(([clip,code,what,w,alt])=>({clip,code,what,w,alt}));
+
+/* ---------- state ---------- */
+let platform = "claudecode";
+try{ const p = localStorage.getItem("skills.platform"); if(PLATFORMS.some(x=>x.id===p)) platform=p; }catch(e){}
+let query = "", wFilter = "all", clipFilter = "";
+const tabState = {}; // per skill: "cmd" | "agent"
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const terms = () => query.toLowerCase().split(/\s+/).filter(Boolean);
+function hl(text){
+  const t = terms(); let out = esc(text);
+  if(!t.length) return out;
+  const re = new RegExp("(" + t.map(x=>esc(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")","gi");
+  // only replace outside tags
+  return out.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(re,"<mark>$1</mark>")).join("");
+}
+const matches = hay => { const h = hay.toLowerCase(); return terms().every(t=>h.includes(t)); };
+const plat = () => PLATFORMS.find(p=>p.id===platform);
+
+function installCmd(s, dir){
+  const dl = `curl -fsSL ${RAW}${s.file} -o /tmp/${s.id}.zip`;
+  let c;
+  if(s.layout==="folder") c = `mkdir -p ${dir} && ${dl} && unzip -o /tmp/${s.id}.zip -d ${dir}/`;
+  else if(s.layout==="flat") c = `mkdir -p ${dir}/${s.id} && ${dl} && unzip -o /tmp/${s.id}.zip -d ${dir}/${s.id}/`;
+  else c = `mkdir -p ${dir} && ${dl} && unzip -o /tmp/${s.id}.zip -d /tmp/ && rm -rf ${dir}/${s.id} && mv /tmp/${s.top} ${dir}/${s.id}`;
+  if(s.deps && s.layout) c += `\n${s.deps}`;
+  return c;
+}
+function agentPrompt(s, p){
+  const dir = p.dir || "~/.claude/skills";
+  const agent = p.agent || "Claude Code";
+  if(s.missing){
+    return `Set up the "${s.id}" skill for ${agent}. I will attach its SKILL.md file.
+1. Save the attached file as ${dir}/${s.id}/SKILL.md (create the folder).
+2. Check that Node.js 18+ is installed. Do not install Remotion globally; the skill installs it inside each video project.
+3. Show me the name and description lines from the frontmatter to confirm, and tell me if I need to restart ${agent}.`;
+  }
+  const lines = [
+    `Install the "${s.id}" skill for ${agent} from the public GitHub repo tanlull/skills.`,
+    `1. Download ${RAW}${s.file}. It is a zip archive, even if the extension is .skill.`,
+    `2. Extract it so the final layout is ${dir}/${s.id}/SKILL.md${s.needsCode?" with the scripts/ folder beside it":""}. The archive may or may not have a top-level folder, and that folder may have a different name (for example "${s.top||s.id}"), so move files until the path is exactly right. If ${dir}/${s.id} already exists, replace it.`,
+  ];
+  if(s.deps) lines.push(`3. Install the Python packages it needs: ${s.deps}`);
+  lines.push(`${s.deps?4:3}. Open ${dir}/${s.id}/SKILL.md and show me its name and description lines to confirm. Do not change any other skills. Tell me if I need to restart ${agent}.`);
+  lines.push(`This works on macOS, Linux and Windows; use the right commands for my OS.`);
+  return lines.join("\n");
+}
+
+function copyBtn(text, label="คัดลอก"){
+  return `<button class="copy" type="button" data-copy="${esc(text)}">${label}</button>`;
+}
+function codeBlock(text){
+  return `<div class="codeblock"><pre>${hl(text)}</pre>${copyBtn(text)}</div>`;
+}
+const DOT = {y:"y",l:"l",n:"n"}, DOTTXT = {y:"ใช้ได้",l:"มีเงื่อนไข",n:"ใช้ไม่ได้"};
+
+/* ---------- render ---------- */
+function renderPicker(){
+  document.getElementById("picker").innerHTML = PLATFORMS.map(p=>
+    `<button type="button" data-p="${p.id}" aria-pressed="${p.id===platform}">${p.name}</button>`).join("");
+  const h = HOWTO[platform];
+  document.getElementById("howto").innerHTML =
+    `<div><span class="label">ติดตั้งใน ${esc(plat().name)}</span><ol>${h.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div><div class="aside">${h.aside}</div>`;
+}
+
+function skillHay(s){
+  return [s.id,s.tagline,s.goodFor,...s.examples,s.deps||"",s.cli||"",s.file||"",(s.steps||[]).join(" "),
+    Object.values(s.compat).map(v=>v[1]||"").join(" "),"skill"].join(" ");
+}
+
+function installBlock(s){
+  const p = plat();
+  if(s.missing){
+    const ap = agentPrompt(s, p.dir?p:PLATFORMS[1]);
+    return `<span class="label">ติดตั้ง</span>
+      <p class="pill warn" style="white-space:normal">ยังไม่มีไฟล์ SKILL.md ฉบับเต็มใน repo</p>
+      <p class="note">ขอไฟล์จากผู้สอน แล้วใช้ prompt นี้ให้ agent ติดตั้ง (ใช้ได้ดีที่สุดใน Codex หรือ Claude Code)</p>
+      ${codeBlock(ap)}`;
+  }
+  const fileLinks = `<p class="note">ไฟล์: <a href="${BLOB}${s.file}" target="_blank" rel="noopener">${esc(s.file)}</a> · <a href="${BLOB}${s.doc}" target="_blank" rel="noopener">ดู SKILL.md</a></p>`;
+  if(!p.dir){
+    const extra = platform==="claudeai"
+      ? `<p class="note">${s.needsCode?"ต้องเปิด Code execution ใน Settings ก่อน · ":""}กดดาวน์โหลดไฟล์ใน GitHub (ปุ่ม Download raw) แล้วอัปโหลดที่ Settings → Capabilities → Skills</p>`
+      : `<p class="note">${s.needsCode?"ต้องใช้โหมดที่รันโค้ดได้ · ":""}วิธีง่ายสุด: แนบ SKILL.md ในแชต แล้วพิมพ์ prompt ด้านล่าง</p>${codeBlock(`อ่านไฟล์ SKILL.md ที่แนบมา แล้วทำงานตาม skill นี้: `)}`;
+    return `<span class="label">ติดตั้งใน ${esc(p.name)}</span>
+      <a class="copy" style="display:inline-block;text-decoration:none" href="${RAW}${s.file}" target="_blank" rel="noopener">ดาวน์โหลด ${esc(s.file)}</a>
+      ${extra}${fileLinks}`;
+  }
+  const tab = tabState[s.id] || "agent";
+  const body = tab==="agent" ? codeBlock(agentPrompt(s,p)) : codeBlock(installCmd(s,p.dir));
+  const hint = tab==="agent" ? `วาง prompt นี้ใน ${esc(p.name)} แล้วให้มันติดตั้งให้` : `รันใน Terminal (macOS/Linux) จะติดตั้งที่ <code>${p.dir}/${s.id}/</code>`;
+  return `<span class="label">ติดตั้งใน ${esc(p.name)}</span>
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-tab="agent" data-s="${s.id}" aria-selected="${tab==="agent"}">Prompt ให้ agent</button>
+      <button role="tab" type="button" data-tab="cmd" data-s="${s.id}" aria-selected="${tab==="cmd"}">คำสั่ง Terminal</button>
+    </div>
+    ${body}<p class="note">${hint}</p>${fileLinks}`;
+}
+
+function renderCards(){
+  const list = SKILLS.filter(s=>!query || matches(skillHay(s)));
+  document.getElementById("cardsEmpty").hidden = list.length>0;
+  document.getElementById("cards").innerHTML = list.map(s=>{
+    const c = s.compat;
+    const pills = [];
+    const both = ["claudeai","chatgpt"].every(k=>c[k][0]==="y");
+    if(both) pills.push(`<span class="pill ok">Claude + ChatGPT</span>`);
+    else if(s.missing) pills.push(`<span class="pill plain">Claude Code / Codex</span>`);
+    else pills.push(`<span class="pill ok">Claude + ChatGPT</span>`);
+    if(s.needsCode && !s.missing) pills.push(`<span class="pill warn">ต้องรันโค้ดได้</span>`);
+    if(s.missing) pills.push(`<span class="pill warn">มีแค่สรุป</span>`);
+    pills.push(`<span class="pill dot ${DOT[c[platform][0]]}" style="background:var(--paper)">${esc(plat().name.split(" ")[0]==="Claude.ai"?"Claude.ai":plat().name)}: ${DOTTXT[c[platform][0]]}</span>`);
+    return `<article class="card" id="skill-${s.id}">
+      <div class="card-top">
+        <div><h3>${hl(s.id)}</h3><p class="tagline">${hl(s.tagline)}</p><p class="req">เหมาะกับ: ${hl(s.goodFor)}</p></div>
+        <div class="meta">${pills.join("")}</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="label">ลองสั่งแบบนี้</span>
+          <ul class="examples">${s.examples.map(e=>`<li><span>${hl(e)}</span>${copyBtn(e)}</li>`).join("")}</ul>
+          ${s.cli?`<span class="label" style="margin-top:16px">รันเองจากโฟลเดอร์ skill</span>${codeBlock(s.cli)}`:""}
+          ${s.deps && s.layout?`<p class="req">ต้องติดตั้งก่อน: <code>${hl(s.deps)}</code></p>`:""}
+          ${s.missing?`<p class="req">ต้องมี: ${hl(s.deps)}</p>`:""}
+        </div>
+        <div>${installBlock(s)}</div>
+      </div>
+      ${s.steps?`<details class="more" ${query?"open":""}><summary>ขั้นตอนการทำงานของ skill (8 ขั้น)</summary><ol>${s.steps.map(x=>`<li>${hl(x.replace(/<\/?b>/g,""))}</li>`).join("")}</ol></details>`:""}
+    </article>`;
+  }).join("");
+  return list.length;
+}
+
+function renderMatrix(){
+  const cols = PLATFORMS;
+  document.getElementById("matrix").innerHTML =
+    `<thead><tr><th>Skill</th>${cols.map(p=>`<th>${p.name}</th>`).join("")}</tr></thead><tbody>` +
+    SKILLS.map(s=>`<tr><td class="mono"><a href="#skill-${s.id}">${s.id}</a></td>${cols.map(p=>{
+      const [v,n] = s.compat[p.id];
+      return `<td><span class="dot ${DOT[v]}">${DOTTXT[v]}${n?` <small>${n}</small>`:""}</span></td>`;
+    }).join("")}</tr>`).join("") +
+    `<tr><td>Prompt codes (สร้าง/แต่งภาพ)</td><td><span class="dot n">ใช้ไม่ได้</span></td><td><span class="dot n">ใช้ไม่ได้</span></td><td><span class="dot n">ใช้ไม่ได้</span></td><td><span class="dot y">ใช้ได้</span></td></tr>` +
+    `<tr><td>Prompt codes (diagram, mind map, flashcards)</td><td><span class="dot l">ใช้ได้ <small>พิมพ์เป็นประโยค</small></span></td><td><span class="dot l">ใช้ได้ <small>พิมพ์เป็นประโยค</small></span></td><td><span class="dot n">ใช้ไม่ได้</span></td><td><span class="dot y">ใช้ได้</span></td></tr></tbody>`;
+}
+
+function renderCodes(){
+  const rows = CODES.filter(r=>{
+    if(wFilter!=="all" && r.w!==wFilter) return false;
+    if(clipFilter && String(r.clip)!==clipFilter) return false;
+    const c = CLIPS[r.clip-1];
+    return !query || matches([r.code,r.what,r.alt||"",c.title,c.page,c.how,r.w==="both"?"claude chatgpt":"chatgpt"].join(" "));
+  });
+  document.getElementById("codesEmpty").hidden = rows.length>0;
+  document.getElementById("codeRows").innerHTML = rows.map(r=>{
+    const c = CLIPS[r.clip-1];
+    const badge = r.w==="both" ? `<span class="pill ok">Claude + ChatGPT</span>` : `<span class="pill gpt">ChatGPT เท่านั้น</span>`;
+    return `<tr>
+      <td class="c">${hl(r.code)}</td>
+      <td>${hl(r.what)}${r.alt?`<span class="alt"><b>ใน Claude พิมพ์ว่า:</b> ${hl(r.alt)}</span>`:""}</td>
+      <td>${badge}</td>
+      <td class="src">${hl(c.title)}<br>${hl(c.page)}<br><span style="font-size:.8rem">${hl(c.how)}</span></td>
+      <td>${copyBtn(r.code)}${r.alt?`<div style="margin-top:6px">${copyBtn(r.alt,"คัดลอกประโยค")}</div>`:""}</td>
+    </tr>`;
+  }).join("");
+  return rows.length;
+}
+
+function renderAll(){
+  renderPicker();
+  const a = renderCards(), b = renderCodes();
+  const rl = document.getElementById("resultLine");
+  if(query){ rl.hidden=false; rl.textContent = `พบ ${a} skill และ ${b} prompt code สำหรับ "${query}"`; }
+  else rl.hidden = true;
+}
+
+/* ---------- events ---------- */
+document.getElementById("clip").innerHTML += CLIPS.map(c=>`<option value="${c.n}">${c.title} — ${c.page}</option>`).join("");
+document.getElementById("nSkills").textContent = SKILLS.length;
+document.getElementById("nCodes").textContent = CODES.length;
+
+const q = document.getElementById("q");
+q.addEventListener("input", ()=>{ query = q.value.trim(); renderAll(); });
+document.addEventListener("keydown", e=>{
+  if(e.key==="/" && document.activeElement!==q && !/input|textarea|select/i.test(document.activeElement.tagName)){ e.preventDefault(); q.focus(); }
+  if(e.key==="Escape" && document.activeElement===q){ q.value=""; query=""; renderAll(); }
+});
+document.getElementById("clip").addEventListener("change", e=>{ clipFilter = e.target.value; renderCodes(); });
+
+document.addEventListener("click", e=>{
+  const pb = e.target.closest("[data-p]");
+  if(pb){ platform = pb.dataset.p; try{localStorage.setItem("skills.platform",platform)}catch(_){} renderPicker(); renderCards(); return; }
+  const tb = e.target.closest("[data-tab]");
+  if(tb){ tabState[tb.dataset.s] = tb.dataset.tab; renderCards(); return; }
+  const ch = e.target.closest(".chip");
+  if(ch){ wFilter = ch.dataset.w; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===ch)); renderCodes(); return; }
+  const cp = e.target.closest("[data-copy]");
+  if(cp){
+    const text = cp.dataset.copy, orig = cp.textContent;
+    const ok = ()=>{ cp.textContent="คัดลอกแล้ว"; cp.classList.add("done"); setTimeout(()=>{cp.textContent=orig;cp.classList.remove("done")},1400); };
+    const fallback = ()=>{
+      const pre = cp.parentElement.querySelector("pre") || cp.parentElement.querySelector("span");
+      if(pre){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent="กด Ctrl/⌘+C"; setTimeout(()=>cp.textContent=orig,1800); }
+    };
+    try{ navigator.clipboard.writeText(text).then(ok, fallback); }catch(_){ fallback(); }
+  }
+});
+
+renderMatrix();
+renderAll();
+</script>
