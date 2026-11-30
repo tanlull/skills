@@ -1,6 +1,6 @@
 // Offline support: network first for the app's own files (so new deploys show up),
 // cache first for Google Fonts.
-const CACHE = "skills-handbook-v1";
+const CACHE = "skills-handbook-v2";
 const SHELL = [
   "./", "index.html", "app.css", "manifest.webmanifest",
   "js/app.js", "js/store.js", "js/render.js", "js/editor.js", "js/copy.js", "js/forms.js",

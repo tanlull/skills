@@ -97,8 +97,10 @@ function openSkill(data, index) {
   const s = index >= 0 ? data.skills[index] : { compat: {}, examples: [], layout: "folder" };
   $("skillDialogTitle").textContent = index >= 0 ? `แก้ไข ${s.id}` : "เพิ่ม skill";
   const f = form.elements;
-  for (const k of ["id", "file", "top", "doc", "deps", "tagline", "goodFor", "cli"]) f[k].value = s[k] || "";
+  for (const k of ["id", "file", "top", "doc", "deps", "category", "tagline", "goodFor", "cli"]) f[k].value = s[k] || "";
   f.layout.value = s.layout || "folder";
+  $("categoryList").innerHTML = [...new Set(data.skills.map((x) => x.category).filter(Boolean))]
+    .map((c) => `<option value="${esc(c)}"></option>`).join("");
   f.examples.value = (s.examples || []).join("\n");
   f.needsCode.checked = Boolean(s.needsCode);
   f.baNote.value = s.ba?.note || "";
@@ -117,7 +119,7 @@ function readSkill(data) {
   const f = $("skillForm").elements;
   const old = editingSkill >= 0 ? data.skills[editingSkill] : {};
   const s = { ...old };
-  for (const k of ["id", "file", "top", "doc", "deps", "tagline", "goodFor", "cli"]) {
+  for (const k of ["id", "file", "top", "doc", "deps", "category", "tagline", "goodFor", "cli"]) {
     const v = f[k].value.trim();
     if (v) s[k] = v; else delete s[k];
   }

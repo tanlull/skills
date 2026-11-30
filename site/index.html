@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>AI Skills Handbook</title>
 <meta name="description" content="คู่มือติดตั้งและใช้ AI skills และ prompt codes สำหรับนักศึกษา ใน Claude, Claude Code, Codex และ ChatGPT">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151e1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -77,7 +76,8 @@
   <section id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="sec-head"><h2 id="skills-title">Skills</h2><p>แต่ละการ์ดมีตัวอย่างคำสั่ง ตัวอย่างก่อนและหลังใช้ คำสั่งติดตั้ง และ prompt สำหรับ agent</p></div>
-      <div class="cards" id="cards"></div>
+      <nav class="filters cat-nav" id="catNav" aria-label="หมวดหมู่ skill"></nav>
+      <div class="cat-list" id="cards"></div>
       <p class="empty" id="cardsEmpty" hidden>ไม่พบ skill ที่ตรงกับคำค้น</p>
     </div>
   </section>
@@ -186,6 +186,11 @@
       <label for="f-tagline">ทำอะไร</label>
       <textarea id="f-tagline" name="tagline" rows="2" required data-error="f-tagline-err"></textarea>
       <p class="err" id="f-tagline-err"><span aria-hidden="true">!</span> บอกสั้น ๆ ว่า skill นี้ทำอะไร</p>
+    </div>
+    <div class="field">
+      <label for="f-category">หมวดหมู่</label>
+      <input id="f-category" name="category" list="categoryList" placeholder="เช่น เขียนงานและภาษา">
+      <datalist id="categoryList"></datalist>
     </div>
     <div class="field">
       <label for="f-goodFor">เหมาะกับ</label>

@@ -142,14 +142,14 @@ function installBlock(s, p, tab) {
 }
 
 export function skillText(s) {
-  return [s.id, s.tagline, s.goodFor, ...(s.examples || []), s.deps, s.cli, s.file, ...(s.steps || []),
+  return [s.id, s.category, s.tagline, s.goodFor, ...(s.examples || []), s.deps, s.cli, s.file, ...(s.steps || []),
     s.ba?.note, ...(s.ba?.pairs || []).flatMap((p) => [p.label, p.b, p.a])].filter(Boolean).join(" ").replace(/<[^>]+>/g, "");
 }
 
 export function renderCards(skills, data, platform, tabs) {
   const p = data.platforms.find((x) => x.id === platform);
   document.getElementById("cardsEmpty").hidden = skills.length > 0;
-  document.getElementById("cards").innerHTML = skills.map((s) => {
+  const card = (s) => {
     const c = s.compat || {};
     const st = c[platform]?.[0] || "n";
     const pills = [
@@ -164,7 +164,7 @@ export function renderCards(skills, data, platform, tabs) {
     }).join("");
     return `<article class="card" id="skill-${esc(s.id)}" aria-labelledby="t-${esc(s.id)}">
       <div class="card-top">
-        <div><h3 id="t-${esc(s.id)}">${esc(s.id)}</h3><p class="tagline">${esc(s.tagline)}</p>${s.goodFor ? `<p class="req">เหมาะกับ: ${esc(s.goodFor)}</p>` : ""}</div>
+        <div><h4 id="t-${esc(s.id)}">${esc(s.id)}</h4><p class="tagline">${esc(s.tagline)}</p>${s.goodFor ? `<p class="req">เหมาะกับ: ${esc(s.goodFor)}</p>` : ""}</div>
         <div class="meta">${pills}</div>
       </div>
       <div class="card-body">
@@ -179,7 +179,28 @@ export function renderCards(skills, data, platform, tabs) {
       ${baHtml(s)}
       ${s.steps?.length ? `<details class="more"><summary>ขั้นตอนการทำงานของ skill (${s.steps.length} ขั้น)</summary><ol>${s.steps.map((x) => `<li>${esc(x.replace(/<\/?b>/g, ""))}</li>`).join("")}</ol></details>` : ""}
     </article>`;
-  }).join("");
+  };
+  const groups = groupBy(skills, (s) => s.category || OTHER);
+  document.getElementById("catNav").innerHTML = groups.length > 1
+    ? groups.map(([name, list], i) => `<a class="chip" href="#cat-${i}">${esc(name)} <span class="count">${list.length}</span></a>`).join("")
+    : "";
+  document.getElementById("cards").innerHTML = groups.map(([name, list], i) => `
+    <section class="cat" id="cat-${i}" aria-labelledby="cat-${i}-t">
+      <h3 class="cat-title" id="cat-${i}-t">${esc(name)} <span class="count">${list.length} skill</span></h3>
+      <div class="cards">${list.map(card).join("")}</div>
+    </section>`).join("");
+}
+
+const OTHER = "อื่น ๆ";
+/** Groups items by key, keeping first-seen order (so the JSON order decides the group order). */
+export function groupBy(items, key) {
+  const map = new Map();
+  for (const it of items) {
+    const k = key(it);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(it);
+  }
+  return [...map];
 }
 
 export function renderMatrix(data) {
@@ -193,12 +214,12 @@ export function renderMatrix(data) {
 }
 
 export function codeText(r, clip) {
-  return [r.code, r.what, r.alt, clip?.title, clip?.page, clip?.how, r.w === "both" ? "claude chatgpt" : "chatgpt"].filter(Boolean).join(" ");
+  return [r.code, r.what, r.alt, clip?.category, clip?.title, clip?.page, clip?.how, r.w === "both" ? "claude chatgpt" : "chatgpt"].filter(Boolean).join(" ");
 }
 
 export function renderCodes(rows, clips) {
   document.getElementById("codesEmpty").hidden = rows.length > 0;
-  document.getElementById("codeRows").innerHTML = rows.map((r) => {
+  const row = (r) => {
     const c = clips.find((x) => x.n === r.clip) || {};
     const idCode = nextId("code"), idAlt = nextId("alt");
     const badge = r.w === "both" ? '<span class="pill ok">Claude + ChatGPT</span>' : '<span class="pill gpt">ChatGPT เท่านั้น</span>';
@@ -209,7 +230,11 @@ export function renderCodes(rows, clips) {
       <td class="src">${esc(c.title)}<br>${esc(c.page)}<br><span style="font-size:.8rem">${esc(c.how)}</span></td>
       <td><div class="acts">${copyButton(idCode, `คัดลอกโค้ด ${esc(r.code)}`)}${r.alt ? copyButton(idAlt, `คัดลอกประโยคสำหรับ Claude ของ ${esc(r.code)}`, "คัดลอกประโยค") : ""}</div></td>
     </tr>`;
-  }).join("");
+  };
+  const catOf = (r) => clips.find((x) => x.n === r.clip)?.category || OTHER;
+  document.getElementById("codeRows").innerHTML = groupBy(rows, catOf).map(([name, list]) =>
+    `<tr class="group"><th colspan="5" scope="colgroup">${esc(name)} <span class="count">${list.length} โค้ด</span></th></tr>${list.map(row).join("")}`,
+  ).join("");
 }
 
 /* ---------- search highlight (modern-web-guidance: highlight-text-ranges) ---------- */

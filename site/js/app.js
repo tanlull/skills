@@ -147,10 +147,10 @@ function initEvents() {
       document.querySelector(`[data-tab="${tb.dataset.tab}"][data-s="${tb.dataset.s}"]`)?.focus();
       return;
     }
-    const chip = e.target.closest(".chip");
+    const chip = e.target.closest("button.chip");
     if (chip) {
       state.w = chip.dataset.w;
-      document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      document.querySelectorAll("button.chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
       renderHandbook();
     }
   });

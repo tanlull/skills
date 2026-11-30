@@ -3,6 +3,7 @@
   "skills": [
     {
       "id": "academic-paper-writer",
+      "category": "เขียนงานและภาษา",
       "file": "academic-paper-writer.skill",
       "layout": "folder",
       "doc": "docs/academic-paper-writer.md",
@@ -57,6 +58,7 @@
     },
     {
       "id": "humanizer",
+      "category": "เขียนงานและภาษา",
       "file": "humanizer-main.zip",
       "layout": "renamed",
       "top": "humanizer-main",
@@ -112,6 +114,7 @@
     },
     {
       "id": "thai-docx",
+      "category": "เอกสาร Word และสไลด์",
       "file": "thai-docx.skill",
       "layout": "folder",
       "doc": "docs/thai-docx.md",
@@ -148,6 +151,7 @@
     },
     {
       "id": "thai-slide-fonts",
+      "category": "เอกสาร Word และสไลด์",
       "file": "thai-slide-fonts.skill",
       "layout": "flat",
       "doc": "docs/thai-slide-fonts.md",
@@ -184,6 +188,7 @@
     },
     {
       "id": "thai-editorial-motion",
+      "category": "วิดีโอและสื่อ",
       "file": null,
       "layout": null,
       "doc": null,

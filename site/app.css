@@ -1,22 +1,22 @@
 /* AI Skills Handbook — field-manual layout: sticky search rail, quick start, skill index cards, compatibility grid, code table, editor. */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#f3f6f5, #0e1412);
-  --surface: light-dark(#ffffff, #151e1b);
-  --ink: light-dark(#15201d, #e3ebe8);
-  --muted: light-dark(#566762, #98a9a3);
-  --line: light-dark(#d6dfdb, #2a3733);
-  --accent: light-dark(#0b6a57, #4cc2a3);
-  --accent-ink: light-dark(#ffffff, #06231c);
-  --accent-soft: light-dark(#dcefe8, #163a31);
-  --gpt: light-dark(#1f6597, #7bb8e3);
-  --gpt-soft: light-dark(#dfecf6, #172c3c);
-  --warn: light-dark(#8a5a00, #f0c062);
-  --warn-soft: light-dark(#fbefd2, #3a2d10);
-  --danger: light-dark(#a3403a, #f0968e);
-  --danger-soft: light-dark(#f8e7e5, #3a1d1b);
-  --mark: light-dark(#ffe27a, #6d5a10);
-  --code-bg: light-dark(#eef2f0, #1b2623);
+  color-scheme: light;
+  --paper: #f3f6f5;
+  --surface: #ffffff;
+  --ink: #15201d;
+  --muted: #566762;
+  --line: #d6dfdb;
+  --accent: #0b6a57;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefe8;
+  --gpt: #1f6597;
+  --gpt-soft: #dfecf6;
+  --warn: #8a5a00;
+  --warn-soft: #fbefd2;
+  --danger: #a3403a;
+  --danger-soft: #f8e7e5;
+  --mark: #ffe27a;
+  --code-bg: #eef2f0;
   --f-display: "Bai Jamjuree", "IBM Plex Sans Thai", system-ui, sans-serif;
   --f-body: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -29,7 +29,7 @@ html { scroll-padding-top: 9rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.65; }
 [hidden] { display: none !important; }
 a { color: var(--accent); }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0; }
@@ -119,6 +119,13 @@ section { padding-block: 32px; }
 
 /* ---------- skill cards ---------- */
 .cards { display: grid; gap: 18px; }
+.cat-nav { margin-bottom: 22px; }
+a.chip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); }
+.count { font-family: var(--f-body, inherit); font-size: .78rem; font-weight: 500; color: var(--muted); }
+.cat-list { display: grid; gap: 34px; }
+.cat { scroll-margin-top: 90px; }
+.cat-title { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 2px solid var(--accent); }
+.codes tr.group th { text-align: start; background: var(--accent-soft); color: var(--ink); font-family: var(--f-display); font-size: 1rem; padding: 10px 12px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .card-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; padding: 20px 22px 14px; align-items: start; }
 .card-top h3 { font-family: var(--f-mono); font-weight: 500; font-size: 1.15rem; }
